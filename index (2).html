@@ -1,0 +1,1748 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>أبطال الأزهر | جدول المراجعة التفاعلي لآدم وآن</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+
+    <style>
+        :root {
+            --bg-grad: linear-gradient(135deg, #f0f9ff 0%, #f8fafc 50%, #fdf4ff 100%);
+            --card-bg: #ffffff;
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+            --border-light: #e2e8f0;
+            --emerald: #059669;
+            --emerald-soft: #ecfdf5;
+            --blue: #2563eb;
+            --pink: #db2777;
+            --amber: #d97706;
+            --amber-soft: #fffbeb;
+            --purple: #7c3aed;
+            --purple-soft: #f5f3ff;
+            --sky: #0284c7;
+            --sky-soft: #f0f9ff;
+            --orange: #ea580c;
+            --orange-soft: #fff7ed;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Cairo', Tahoma, Arial, sans-serif;
+            background: var(--bg-grad);
+            color: var(--text-main);
+            min-height: 100vh;
+            padding-bottom: 64px;
+            line-height: 1.5;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 16px;
+        }
+
+        /* Header */
+        header.top-header {
+            position: sticky;
+            top: 0;
+            z-index: 40;
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid var(--border-light);
+            box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+        }
+
+        .header-inner {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 12px 0;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .brand-logo {
+            width: 46px;
+            height: 46px;
+            border-radius: 14px;
+            background: linear-gradient(135deg, #10b981, #0d9488);
+            color: #fff;
+            font-size: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .brand-title-row {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .brand-title {
+            margin: 0;
+            font-size: 20px;
+            font-weight: 900;
+            color: var(--text-main);
+        }
+
+        .brand-sub {
+            margin: 2px 0 0;
+            font-size: 12px;
+            color: var(--text-muted);
+            font-weight: 700;
+        }
+
+        .cloud-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 11px;
+            font-weight: 800;
+            padding: 3px 10px;
+            border-radius: 999px;
+            background: var(--emerald-soft);
+            color: #065f46;
+            border: 1px solid #a7f3d0;
+        }
+
+        .cloud-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #10b981;
+        }
+
+        /* Profile tabs */
+        .profile-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            background: #f1f5f9;
+            padding: 6px;
+            border-radius: 16px;
+            border: 1px solid var(--border-light);
+        }
+
+        .tab-btn {
+            border: none;
+            background: transparent;
+            color: #475569;
+            font-family: inherit;
+            font-weight: 800;
+            font-size: 13px;
+            padding: 9px 14px;
+            border-radius: 12px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: 0.2s;
+        }
+
+        .tab-btn.active-adam {
+            background: var(--blue);
+            color: #fff;
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+        }
+
+        .tab-btn.active-ann {
+            background: var(--pink);
+            color: #fff;
+            box-shadow: 0 4px 12px rgba(219, 39, 119, 0.25);
+        }
+
+        /* Action buttons */
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .btn-icon, .btn-dark, .btn-danger-soft {
+            font-family: inherit;
+            font-weight: 800;
+            font-size: 13px;
+            border: 1px solid var(--border-light);
+            border-radius: 12px;
+            padding: 8px 12px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: 0.2s;
+        }
+
+        .btn-icon {
+            background: #f8fafc;
+            color: #334155;
+        }
+
+        .btn-dark {
+            background: #1e293b;
+            color: #fff;
+            border-color: #1e293b;
+        }
+
+        .btn-danger-soft {
+            background: #fef2f2;
+            color: #dc2626;
+            border-color: #fecaca;
+        }
+
+        main.main-wrap {
+            padding-top: 22px;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        /* Dashboard Banner */
+        .banner {
+            border-radius: 24px;
+            padding: 24px;
+            color: #fff;
+            box-shadow: 0 12px 28px rgba(15, 23, 42, 0.14);
+        }
+
+        .banner.adam-theme {
+            background: linear-gradient(120deg, #2563eb, #1d4ed8, #3730a3);
+        }
+
+        .banner.ann-theme {
+            background: linear-gradient(120deg, #db2777, #be185d, #6b21a8);
+        }
+
+        .banner-grid {
+            display: grid;
+            grid-template-columns: 1.4fr 1fr;
+            gap: 20px;
+            align-items: center;
+        }
+
+        @media (max-width: 900px) {
+            .banner-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .badge-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 4px 12px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 800;
+        }
+
+        .banner h2 {
+            margin: 10px 0 6px;
+            font-size: 26px;
+            font-weight: 900;
+        }
+
+        .banner p {
+            margin: 0;
+            font-size: 14px;
+            opacity: 0.92;
+            font-weight: 600;
+        }
+
+        .progress-wrap {
+            margin-top: 16px;
+        }
+
+        .progress-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 13px;
+            font-weight: 800;
+            margin-bottom: 6px;
+        }
+
+        .progress-pct {
+            font-size: 20px;
+            font-weight: 900;
+            color: #fde047;
+        }
+
+        .progress-track {
+            width: 100%;
+            height: 16px;
+            background: rgba(0, 0, 0, 0.25);
+            border-radius: 999px;
+            padding: 2px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            border-radius: 999px;
+            background: linear-gradient(90deg, #34d399, #facc15, #fbbf24);
+            transition: width 0.4s ease;
+            width: 0%;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+        }
+
+        .stat-box {
+            background: rgba(255, 255, 255, 0.16);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            border-radius: 18px;
+            padding: 14px 10px;
+            text-align: center;
+        }
+
+        .stat-val {
+            font-size: 22px;
+            font-weight: 900;
+            color: #fde047;
+            margin: 4px 0;
+        }
+
+        .stat-lbl {
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        /* Two-column Focus + Rewards */
+        .two-col {
+            display: grid;
+            grid-template-columns: 1.35fr 1fr;
+            gap: 20px;
+        }
+
+        @media (max-width: 960px) {
+            .two-col {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-light);
+            border-radius: 22px;
+            padding: 20px;
+            box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+        }
+
+        .card-head {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding-bottom: 14px;
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+        .card-title-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .icon-box {
+            width: 40px;
+            height: 40px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            flex-shrink: 0;
+        }
+
+        .card-title {
+            margin: 0;
+            font-size: 18px;
+            font-weight: 900;
+        }
+
+        .card-sub {
+            margin: 2px 0 0;
+            font-size: 12px;
+            color: var(--text-muted);
+            font-weight: 700;
+        }
+
+        .day-switcher {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            background: #f1f5f9;
+            padding: 4px;
+            border-radius: 12px;
+        }
+
+        .day-switcher button {
+            border: none;
+            background: #fff;
+            border-radius: 8px;
+            padding: 6px 10px;
+            cursor: pointer;
+            font-weight: 800;
+            color: #334155;
+        }
+
+        .day-switcher select {
+            border: none;
+            background: transparent;
+            font-family: inherit;
+            font-weight: 800;
+            font-size: 13px;
+            padding: 4px 6px;
+            cursor: pointer;
+        }
+
+        .tasks-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            padding: 16px 0;
+        }
+
+        .task-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 12px 14px;
+            border-radius: 16px;
+            border: 1.5px solid var(--border-light);
+            background: #f8fafc;
+        }
+
+        .task-item.done {
+            background: #f0fdf4;
+            border-color: #86efac;
+        }
+
+        .task-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex: 1;
+            cursor: pointer;
+        }
+
+        .task-checkbox {
+            width: 22px;
+            height: 22px;
+            cursor: pointer;
+            accent-color: #059669;
+            flex-shrink: 0;
+        }
+
+        .task-item.done .task-text-done {
+            text-decoration: line-through;
+            opacity: 0.65;
+        }
+
+        .task-subj {
+            font-weight: 900;
+            font-size: 14px;
+        }
+
+        .task-pages {
+            font-weight: 700;
+            font-size: 13px;
+            color: #334155;
+        }
+
+        .task-actions {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-shrink: 0;
+        }
+
+        .star-pill {
+            font-size: 12px;
+            font-weight: 900;
+            padding: 4px 10px;
+            border-radius: 10px;
+            background: #fff;
+            border: 1px solid #e2e8f0;
+        }
+
+        .btn-mini-edit {
+            border: 1px solid #cbd5e1;
+            background: #fff;
+            color: #334155;
+            font-family: inherit;
+            font-size: 11px;
+            font-weight: 800;
+            padding: 4px 8px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .note-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            align-items: center;
+            justify-content: space-between;
+            background: #f8fafc;
+            padding: 12px;
+            border-radius: 16px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .note-input {
+            flex: 1;
+            min-width: 200px;
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+            padding: 8px 12px;
+            font-family: inherit;
+            font-size: 13px;
+            background: #fff;
+        }
+
+        .rate-group {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .rate-btn {
+            font-family: inherit;
+            font-size: 12px;
+            font-weight: 800;
+            padding: 6px 10px;
+            border-radius: 10px;
+            border: 1px solid #cbd5e1;
+            background: #fff;
+            cursor: pointer;
+        }
+
+        .rate-btn.active-rate {
+            background: #fef3c7;
+            border-color: #f59e0b;
+            color: #78350f;
+        }
+
+        /* Rewards */
+        .reward-progress-box {
+            margin: 14px 0;
+            padding: 12px 14px;
+            border-radius: 16px;
+            background: var(--amber-soft);
+            border: 1px solid #fde68a;
+        }
+
+        .reward-progress-top {
+            display: flex;
+            justify-content: space-between;
+            font-size: 12px;
+            font-weight: 800;
+            color: #78350f;
+            margin-bottom: 6px;
+        }
+
+        .reward-bar-bg {
+            height: 10px;
+            background: #fde68a;
+            border-radius: 999px;
+            overflow: hidden;
+        }
+
+        .reward-bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #f59e0b, #ea580c);
+            border-radius: 999px;
+            transition: width 0.35s;
+            width: 0%;
+        }
+
+        .rewards-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .reward-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 10px 12px;
+            border-radius: 14px;
+            border: 1px solid #e2e8f0;
+            background: #f8fafc;
+        }
+
+        .reward-row.unlocked {
+            background: #ecfdf5;
+            border-color: #6ee7b7;
+        }
+
+        .reward-pts {
+            font-size: 12px;
+            font-weight: 900;
+            padding: 4px 10px;
+            border-radius: 10px;
+            background: #e2e8f0;
+            color: #334155;
+            flex-shrink: 0;
+        }
+
+        .reward-row.unlocked .reward-pts {
+            background: #059669;
+            color: #fff;
+        }
+
+        /* Legend */
+        .legend-wrap {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .legend-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .legend-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 12px;
+            border-radius: 12px;
+            border: 1px solid #cbd5e1;
+            font-size: 12px;
+            font-weight: 800;
+            background: #f8fafc;
+        }
+
+        /* 22 Days Grid */
+        .section-top {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 14px;
+        }
+
+        .filter-pills {
+            display: flex;
+            gap: 6px;
+            background: #fff;
+            padding: 5px;
+            border-radius: 14px;
+            border: 1px solid var(--border-light);
+        }
+
+        .filter-btn {
+            border: none;
+            background: transparent;
+            color: #475569;
+            font-family: inherit;
+            font-size: 12px;
+            font-weight: 800;
+            padding: 7px 12px;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+
+        .filter-btn.active {
+            background: #1e293b;
+            color: #fff;
+        }
+
+        .days-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 16px;
+        }
+
+        .day-card {
+            background: #fff;
+            border: 1.5px solid var(--border-light);
+            border-radius: 20px;
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: 0 3px 12px rgba(15, 23, 42, 0.04);
+        }
+
+        .day-card.day-done {
+            border-color: #34d399;
+            background: #fafffc;
+        }
+
+        .day-card-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-bottom: 10px;
+            margin-bottom: 10px;
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+        .day-num-badge {
+            width: 30px;
+            height: 30px;
+            border-radius: 10px;
+            background: #1e293b;
+            color: #fff;
+            font-weight: 900;
+            font-size: 13px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-left: 8px;
+        }
+
+        .day-card.day-done .day-num-badge {
+            background: #059669;
+        }
+
+        .day-tasks {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .mini-task {
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+            padding: 8px 10px;
+            border-radius: 12px;
+            border: 1px solid #e2e8f0;
+            background: #f8fafc;
+            cursor: pointer;
+            font-size: 12px;
+        }
+
+        .mini-task.checked {
+            opacity: 0.7;
+            background: #f1f5f9;
+        }
+
+        .mini-task.checked .mini-task-label {
+            text-decoration: line-through;
+        }
+
+        .day-card-foot {
+            margin-top: 12px;
+            padding-top: 10px;
+            border-top: 1px solid #f1f5f9;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            font-size: 11px;
+            font-weight: 800;
+        }
+
+        .link-btn {
+            border: none;
+            background: none;
+            color: var(--blue);
+            font-family: inherit;
+            font-size: 11px;
+            font-weight: 800;
+            cursor: pointer;
+            padding: 0;
+        }
+
+        /* Modals */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.55);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            z-index: 60;
+        }
+
+        .modal-backdrop.open {
+            display: flex;
+        }
+
+        .modal-box {
+            background: #fff;
+            border-radius: 22px;
+            max-width: 460px;
+            width: 100%;
+            padding: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+        }
+
+        .modal-field {
+            margin-bottom: 12px;
+        }
+
+        .modal-field label {
+            display: block;
+            font-size: 12px;
+            font-weight: 800;
+            margin-bottom: 4px;
+            color: #334155;
+        }
+
+        .modal-field input {
+            width: 100%;
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+            padding: 9px 12px;
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .modal-footer {
+            display: flex;
+            justify-content: flex-end;
+            gap: 8px;
+            margin-top: 16px;
+        }
+
+        .btn-primary {
+            border: none;
+            background: var(--emerald);
+            color: #fff;
+            font-family: inherit;
+            font-weight: 800;
+            font-size: 13px;
+            padding: 9px 16px;
+            border-radius: 12px;
+            cursor: pointer;
+        }
+
+        .btn-secondary {
+            border: 1px solid #cbd5e1;
+            background: #f8fafc;
+            color: #334155;
+            font-family: inherit;
+            font-weight: 800;
+            font-size: 13px;
+            padding: 9px 14px;
+            border-radius: 12px;
+            cursor: pointer;
+        }
+
+        /* Toast */
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%) translateY(20px);
+            background: #0f172a;
+            color: #fff;
+            padding: 12px 18px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            opacity: 0;
+            pointer-events: none;
+            transition: 0.25s;
+            z-index: 70;
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.25);
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        @media print {
+            .no-print {
+                display: none !important;
+            }
+            body {
+                background: #fff;
+                padding: 0;
+            }
+            .days-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="top-header no-print">
+        <div class="container header-inner">
+            <div class="brand">
+                <div class="brand-logo">🕌</div>
+                <div>
+                    <div class="brand-title-row">
+                        <h1 class="brand-title">أبطال الأزهر الشريف</h1>
+                        <span id="cloud-status-badge" class="cloud-badge">
+                            <span id="cloud-status-dot" class="cloud-dot"></span>
+                            <span id="cloud-status-text">مزامنة سحابية نشطة</span>
+                        </span>
+                    </div>
+                    <p class="brand-sub">خطة الـ 22 يوماً للتفوق في امتحانات الفصل الدراسي الأول</p>
+                </div>
+            </div>
+
+            <div class="profile-tabs">
+                <button id="tab-adam" onclick="switchProfile('adam')" class="tab-btn active-adam">
+                    <span>🚀</span>
+                    <span>بطل التحدي: آدم (5 ابتدائي)</span>
+                </button>
+                <button id="tab-ann" onclick="switchProfile('ann')" class="tab-btn">
+                    <span>👑</span>
+                    <span>أميرة الإنجاز: آن (3 ابتدائي)</span>
+                </button>
+            </div>
+
+            <div class="header-actions">
+                <button onclick="toggleSound()" id="sound-btn" class="btn-icon" title="الصوت">🔊</button>
+                <button onclick="window.print()" class="btn-dark">🖨️ طباعة الجدول</button>
+                <button onclick="openResetModal()" class="btn-danger-soft" title="إعادة ضبط">🔄</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="container main-wrap">
+        <section id="dashboard-banner" class="banner adam-theme">
+            <div class="banner-grid">
+                <div>
+                    <span class="badge-pill">
+                        <span id="profile-badge-icon">🚀</span>
+                        <span id="profile-grade">الصف الخامس الابتدائي - أزهر شريف</span>
+                    </span>
+                    <h2 id="profile-greeting">أهلاً يا بطل! مستعد لغزو القمة يا آدم؟ 💪</h2>
+                    <p id="profile-motivation">5 مواد بأبطالها! كل صفحة بتخلصها بتقربك من التفوق والمكافآت الكبرى.</p>
+
+                    <div class="progress-wrap">
+                        <div class="progress-meta">
+                            <span>نسبة الإنجاز الكلية في الخطة</span>
+                            <span id="overall-percentage" class="progress-pct">0%</span>
+                        </div>
+                        <div class="progress-track">
+                            <div id="overall-progress-bar" class="progress-fill"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-box">
+                        <div style="font-size:24px">⭐</div>
+                        <div id="stat-stars" class="stat-val">0</div>
+                        <div class="stat-lbl">نجمة مكتسبة</div>
+                    </div>
+                    <div class="stat-box">
+                        <div style="font-size:24px">✅</div>
+                        <div id="stat-completed-days" class="stat-val">0 / 22</div>
+                        <div class="stat-lbl">أيام مكتملة</div>
+                    </div>
+                    <div class="stat-box">
+                        <div style="font-size:24px">📚</div>
+                        <div id="stat-tasks" class="stat-val">0</div>
+                        <div class="stat-lbl">مهمة منجزة</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="two-col no-print">
+            <section class="card">
+                <div class="card-head">
+                    <div class="card-title-group">
+                        <div class="icon-box" style="background:#fef3c7;color:#d97706;">🎯</div>
+                        <div>
+                            <h3 class="card-title">مهام اليوم المحددة</h3>
+                            <p class="card-sub">علّم على المهمة عند إنجازها أو اضغط "تعديل" لتغيير نصها مباشرة</p>
+                        </div>
+                    </div>
+
+                    <div class="day-switcher">
+                        <button onclick="changeFocusDay(-1)" title="السابق">◀</button>
+                        <select id="focus-day-select" onchange="setFocusDay(this.value)"></select>
+                        <button onclick="changeFocusDay(1)" title="التالي">▶</button>
+                    </div>
+                </div>
+
+                <div id="focus-day-tasks" class="tasks-list"></div>
+
+                <div class="note-bar">
+                    <input type="text" id="focus-day-note" onchange="saveDayNote()" placeholder="أضف ملاحظة تشجيعية من بابا أو ماما لهذا اليوم..." class="note-input">
+                    <div class="rate-group">
+                        <span style="font-size:12px;font-weight:800;color:#64748b;">التقييم:</span>
+                        <button onclick="rateDay('excellent')" id="rate-excellent" class="rate-btn">ممتاز ⭐</button>
+                        <button onclick="rateDay('good')" id="rate-good" class="rate-btn">جيد 👍</button>
+                    </div>
+                </div>
+            </section>
+
+            <section class="card">
+                <div class="card-head">
+                    <div class="card-title-group">
+                        <div class="icon-box" style="background:#ede9fe;color:#7c3aed;">🎁</div>
+                        <div>
+                            <h3 class="card-title">صندوق المكافآت</h3>
+                            <p class="card-sub">اجمع النجوم وافتح هداياك التشجيعية</p>
+                        </div>
+                    </div>
+                    <button onclick="openEditRewardsModal()" class="btn-secondary">✏️ تعديل الهدايا</button>
+                </div>
+
+                <div class="reward-progress-box">
+                    <div class="reward-progress-top">
+                        <span id="next-reward-label">الهدف القادم: 25 نجمة</span>
+                        <span id="next-reward-remaining">متبقي 25 نجمة</span>
+                    </div>
+                    <div class="reward-bar-bg">
+                        <div id="next-reward-bar" class="reward-bar-fill"></div>
+                    </div>
+                </div>
+
+                <div id="rewards-list" class="rewards-list"></div>
+
+                <p style="margin:14px 0 0;text-align:center;font-size:12px;font-weight:700;color:#64748b;">
+                    💡 كل مادة يتم إنجازها تمنحك <strong style="color:#d97706">+1 نجمة</strong> ذهبية
+                </p>
+            </section>
+        </div>
+
+        <section class="card">
+            <div class="legend-wrap">
+                <div style="display:flex;align-items:center;gap:8px;">
+                    <span style="font-size:20px">📚</span>
+                    <h3 style="margin:0;font-size:16px;font-weight:900;">خريطة المواد الدراسية وعدد الصفحات:</h3>
+                </div>
+                <div id="subjects-legend" class="legend-chips"></div>
+            </div>
+        </section>
+
+        <section>
+            <div class="section-top no-print">
+                <div class="card-title-group">
+                    <div class="icon-box" style="background:#d1fae5;color:#059669;">📅</div>
+                    <div>
+                        <h3 class="card-title">الجدول الكامل (22 يوماً)</h3>
+                        <p class="card-sub">جميع الأيام والمواد متاحة أمامك بالكامل</p>
+                    </div>
+                </div>
+
+                <div class="filter-pills">
+                    <button onclick="filterDays('all')" id="filter-all" class="filter-btn active">الكل (22)</button>
+                    <button onclick="filterDays('pending')" id="filter-pending" class="filter-btn">المتبقية ⏳</button>
+                    <button onclick="filterDays('completed')" id="filter-completed" class="filter-btn">المكتملة ✅</button>
+                </div>
+            </div>
+
+            <div id="days-grid" class="days-grid"></div>
+        </section>
+    </main>
+
+    <!-- نافذة تعديل مهمة محددة -->
+    <div id="edit-task-modal" class="modal-backdrop">
+        <div class="modal-box">
+            <h3 style="margin:0 0 12px;font-size:18px;font-weight:900;">✏️ تعديل نص المهمة</h3>
+            <div class="modal-field">
+                <label>اسم المادة</label>
+                <input type="text" id="edit-task-subject-name">
+            </div>
+            <div class="modal-field">
+                <label>تفاصيل الصفحات أو المراجعة</label>
+                <input type="text" id="edit-task-pages">
+            </div>
+            <div class="modal-footer">
+                <button onclick="closeEditTaskModal()" class="btn-secondary">إلغاء</button>
+                <button onclick="saveEditedTask()" class="btn-primary">حفظ التعديل ✅</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- نافذة تعديل المكافآت -->
+    <div id="edit-rewards-modal" class="modal-backdrop">
+        <div class="modal-box">
+            <h3 style="margin:0 0 12px;font-size:18px;font-weight:900;">🎁 تخصيص مكافآت <span id="modal-child-name">آدم</span></h3>
+            <div id="edit-rewards-inputs"></div>
+            <div class="modal-footer">
+                <button onclick="closeEditRewardsModal()" class="btn-secondary">إلغاء</button>
+                <button onclick="saveEditedRewards()" class="btn-primary">حفظ المكافآت ✅</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- نافذة إعادة الضبط -->
+    <div id="reset-modal" class="modal-backdrop">
+        <div class="modal-box" style="text-align:center;">
+            <div style="font-size:36px;margin-bottom:8px;">⚠️</div>
+            <h3 style="margin:0 0 8px;font-size:18px;font-weight:900;">إعادة ضبط التقدم؟</h3>
+            <p style="margin:0 0 16px;font-size:13px;color:#475569;font-weight:700;">
+                مسح علامات الصح والنجوم والملاحظات الخاصة بـ <strong id="reset-child-name">آدم</strong>؟
+            </p>
+            <div class="modal-footer" style="justify-content:center;">
+                <button onclick="closeResetModal()" class="btn-secondary">تراجع</button>
+                <button onclick="confirmResetProgress()" class="btn-danger-soft">نعم، ابدأ من جديد</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast-notification" class="toast">
+        <span id="toast-icon" style="font-size:22px">🎉</span>
+        <div>
+            <div id="toast-title" style="font-weight:900;font-size:13px;">أحسنت يا بطل!</div>
+            <div id="toast-message" style="font-size:11px;color:#cbd5e1;font-weight:700;">تم التحديث</div>
+        </div>
+    </div>
+
+    <script>
+        const SUBJECT_META = {
+            arabic: { name: 'اللغة العربية', icon: '📖', color: '#047857', bg: '#ecfdf5', border: '#a7f3d0' },
+            english: { name: 'اللغة الإنجليزية', icon: '🔤', color: '#0369a1', bg: '#f0f9ff', border: '#bae6fd' },
+            math: { name: 'الرياضيات', icon: '📐', color: '#c2410c', bg: '#fff7ed', border: '#fed7aa' },
+            science: { name: 'العلوم', icon: '🔬', color: '#6d28d9', bg: '#f5f3ff', border: '#ddd6fe' },
+            social: { name: 'الدراسات الاجتماعية', icon: '🌍', color: '#b45309', bg: '#fffbeb', border: '#fde68a' }
+        };
+
+        function generateAdamSchedule() {
+            const days = [];
+            let socStart = 1;
+            for (let d = 1; d <= 22; d++) {
+                const tasks = [];
+                if (d <= 21) {
+                    tasks.push({ id: `adam-d${d}-arabic`, subject: 'arabic', pages: `ص ${(d - 1) * 4 + 1} إلى ${d * 4} (4 صفحات)` });
+                    tasks.push({ id: `adam-d${d}-english`, subject: 'english', pages: `ص ${(d - 1) * 4 + 1} إلى ${d * 4} (4 صفحات)` });
+                } else {
+                    tasks.push({ id: `adam-d${d}-arabic`, subject: 'arabic', pages: `ص 85 إلى 87 + مراجعة نهائية 🌟` });
+                    tasks.push({ id: `adam-d${d}-english`, subject: 'english', pages: `ص 85 + مراجعة نهائية 🌟` });
+                }
+
+                if (d <= 20) {
+                    tasks.push({ id: `adam-d${d}-science`, subject: 'science', pages: `ص ${(d - 1) * 4 + 1} إلى ${d * 4} (4 صفحات)` });
+                } else if (d === 21) {
+                    tasks.push({ id: `adam-d${d}-science`, subject: 'science', pages: `ص 81 إلى 82 (ختام الكتاب!)` });
+                } else {
+                    tasks.push({ id: `adam-d${d}-science`, subject: 'science', pages: `مراجعة شاملة على المنهج 🌟` });
+                }
+
+                const socCount = d <= 7 ? 6 : 5;
+                const socEnd = socStart + socCount - 1;
+                tasks.push({ id: `adam-d${d}-social`, subject: 'social', pages: `ص ${socStart} إلى ${socEnd}${d === 22 ? ' (ختام + مراجعة 🌟)' : ` (${socCount} صفحات)`}` });
+                socStart = socEnd + 1;
+
+                if (d <= 21) {
+                    tasks.push({ id: `adam-d${d}-math`, subject: 'math', pages: `ص ${(d - 1) * 3 + 1} إلى ${d * 3} (3 صفحات)` });
+                } else {
+                    tasks.push({ id: `adam-d${d}-math`, subject: 'math', pages: `مراجعة شاملة وحل نموذج امتحان 🌟` });
+                }
+
+                days.push({ day: d, tasks });
+            }
+            return days;
+        }
+
+        function generateAnnSchedule() {
+            const days = [];
+            for (let d = 1; d <= 22; d++) {
+                const tasks = [];
+                if (d <= 21) {
+                    tasks.push({ id: `ann-d${d}-arabic`, subject: 'arabic', pages: `ص ${(d - 1) * 4 + 1} إلى ${d * 4} (4 صفحات)` });
+                    tasks.push({ id: `ann-d${d}-math`, subject: 'math', pages: `ص ${(d - 1) * 3 + 1} إلى ${d * 3} (3 صفحات)` });
+                    tasks.push({ id: `ann-d${d}-english`, subject: 'english', pages: `ص ${(d - 1) * 4 + 1} إلى ${d * 4} (4 صفحات)` });
+                } else {
+                    tasks.push({ id: `ann-d${d}-arabic`, subject: 'arabic', pages: `ص 85 إلى 87 + مراجعة جميلة 🌸` });
+                    tasks.push({ id: `ann-d${d}-math`, subject: 'math', pages: `مراجعة وألغاز رياضية ممتعة 🧩` });
+                    tasks.push({ id: `ann-d${d}-english`, subject: 'english', pages: `مراجعة شاملة وكلمات ممتعة 🌟` });
+                }
+                days.push({ day: d, tasks });
+            }
+            return days;
+        }
+
+        const PROFILES = {
+            adam: {
+                id: 'adam',
+                name: 'آدم',
+                grade: 'الصف الخامس الابتدائي - أزهر شريف',
+                icon: '🚀',
+                greeting: 'أهلاً يا بطل! مستعد لغزو القمة يا آدم؟ 💪',
+                motivation: '5 مواد بأبطالها! كل صفحة بتخلصها بتقربك من التفوق والمكافآت الكبرى.',
+                themeClass: 'adam-theme',
+                subjectsSummary: [
+                    { key: 'arabic', total: '87 صفحة' },
+                    { key: 'english', total: '85 صفحة' },
+                    { key: 'science', total: '82 صفحة' },
+                    { key: 'social', total: '117 صفحة' },
+                    { key: 'math', total: '63 صفحة' }
+                ],
+                schedule: generateAdamSchedule(),
+                defaultRewards: [
+                    { points: 25, title: 'اللعب على الموبايل 30 دقيقة 📱', icon: '🥉' },
+                    { points: 50, title: 'آيس كريم أو شوكولاتة مفضلة 🍫🍦', icon: '🥈' },
+                    { points: 80, title: 'اختيار فيلم السهرة مع الأسرة 🍿🎬', icon: '🥇' },
+                    { points: 110, title: 'الهدية الختامية: اللعبة العربية 🚗🎁', icon: '👑' }
+                ]
+            },
+            ann: {
+                id: 'ann',
+                name: 'آن',
+                grade: 'الصف الثالث الابتدائي - أزهر شريف',
+                icon: '👑',
+                greeting: 'أهلاً بأميرتنا الجميلة آن! جاهزة لجمع النجوم؟ ✨',
+                motivation: 'خطوات بسيطة كل يوم هتوصلنا لأعلى الدرجات وأجمل الهدايا!',
+                themeClass: 'ann-theme',
+                subjectsSummary: [
+                    { key: 'arabic', total: '87 صفحة' },
+                    { key: 'math', total: '63 صفحة' },
+                    { key: 'english', total: '84 صفحة' }
+                ],
+                schedule: generateAnnSchedule(),
+                defaultRewards: [
+                    { points: 15, title: 'ستيكرات وأقلام تلوين جميلة 🎨✨', icon: '🥉' },
+                    { points: 35, title: 'حلوى أو آيس كريم لذيذ 🍨🍓', icon: '🥈' },
+                    { points: 50, title: 'اللعب على الموبايل 30 دقيقة 📱', icon: '🥇' },
+                    { points: 66, title: 'الهدية الختامية: المطبخ اللعبة 🍳👑', icon: '🏆' }
+                ]
+            }
+        };
+
+        const STORAGE_KEY = 'azhar_study_tracker_v1';
+        let isApplyingRemoteSnapshot = false;
+        let editingTaskContext = null;
+
+        let appState = {
+            currentProfile: 'adam',
+            soundEnabled: true,
+            filter: 'all',
+            focusDay: { adam: 1, ann: 1 },
+            completedTasks: {},
+            customTasks: {},
+            dayNotes: {},
+            dayRatings: {},
+            rewards: {
+                adam: JSON.parse(JSON.stringify(PROFILES.adam.defaultRewards)),
+                ann: JSON.parse(JSON.stringify(PROFILES.ann.defaultRewards))
+            }
+        };
+
+        function normalizeState(parsed) {
+            return {
+                ...appState,
+                ...(parsed || {}),
+                focusDay: { ...appState.focusDay, ...((parsed && parsed.focusDay) || {}) },
+                completedTasks: (parsed && parsed.completedTasks) || {},
+                customTasks: (parsed && parsed.customTasks) || {},
+                dayNotes: (parsed && parsed.dayNotes) || {},
+                dayRatings: (parsed && parsed.dayRatings) || {},
+                rewards: {
+                    adam: (parsed && parsed.rewards && parsed.rewards.adam) || JSON.parse(JSON.stringify(PROFILES.adam.defaultRewards)),
+                    ann: (parsed && parsed.rewards && parsed.rewards.ann) || JSON.parse(JSON.stringify(PROFILES.ann.defaultRewards))
+                }
+            };
+        }
+
+        function getTaskDisplay(task) {
+            const meta = SUBJECT_META[task.subject] || SUBJECT_META.arabic;
+            const custom = appState.customTasks[task.id] || {};
+            return {
+                icon: meta.icon,
+                color: meta.color,
+                bg: meta.bg,
+                border: meta.border,
+                subjectName: custom.subjectName || meta.name,
+                pages: custom.pages || task.pages
+            };
+        }
+
+        function loadLocalState() {
+            try {
+                const saved = localStorage.getItem(STORAGE_KEY);
+                if (saved) appState = normalizeState(JSON.parse(saved));
+            } catch (e) {}
+        }
+
+        function saveState(options = { syncCloud: true }) {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+            } catch (e) {}
+            if (options.syncCloud && !isApplyingRemoteSnapshot && typeof window.syncStateToCloud === 'function') {
+                window.syncStateToCloud(appState);
+            }
+        }
+
+        function setCloudBadge(status) {
+            const badge = document.getElementById('cloud-status-badge');
+            const dot = document.getElementById('cloud-status-dot');
+            const text = document.getElementById('cloud-status-text');
+            if (!badge || !dot || !text) return;
+            if (status === 'syncing') {
+                text.textContent = 'جاري المزامنة...';
+                dot.style.background = '#f59e0b';
+            } else if (status === 'error') {
+                text.textContent = 'حفظ محلي نشط';
+                dot.style.background = '#ef4444';
+            } else {
+                text.textContent = 'مزامنة سحابية نشطة';
+                dot.style.background = '#10b981';
+            }
+        }
+
+        function playSuccessSound(big = false) {
+            if (!appState.soundEnabled || typeof Tone === 'undefined') return;
+            try {
+                if (Tone.context.state !== 'running') Tone.start();
+                const synth = new Tone.PolySynth(Tone.Synth).toDestination();
+                synth.volume.value = -8;
+                const now = Tone.now();
+                if (big) {
+                    ['C5', 'E5', 'G5', 'C6'].forEach((n, i) => synth.triggerAttackRelease(n, '16n', now + i * 0.1));
+                } else {
+                    synth.triggerAttackRelease('E5', '16n', now);
+                    synth.triggerAttackRelease('A5', '8n', now + 0.08);
+                }
+            } catch (e) {}
+        }
+
+        function triggerConfetti(big = false) {
+            if (typeof confetti === 'undefined') return;
+            confetti({ particleCount: big ? 90 : 30, spread: big ? 70 : 45, origin: { y: 0.65 } });
+        }
+
+        let toastTimer;
+        function showToast(icon, title, message) {
+            const el = document.getElementById('toast-notification');
+            document.getElementById('toast-icon').textContent = icon;
+            document.getElementById('toast-title').textContent = title;
+            document.getElementById('toast-message').textContent = message;
+            el.classList.add('show');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => el.classList.remove('show'), 2800);
+        }
+
+        function switchProfile(id) {
+            appState.currentProfile = id;
+            saveState({ syncCloud: true });
+            renderAll();
+        }
+
+        function toggleSound() {
+            appState.soundEnabled = !appState.soundEnabled;
+            saveState({ syncCloud: false });
+            document.getElementById('sound-btn').textContent = appState.soundEnabled ? '🔊' : '🔇';
+        }
+
+        function toggleTask(taskId, dayNumber) {
+            const profile = PROFILES[appState.currentProfile];
+            const wasDone = !!appState.completedTasks[taskId];
+            const oldStats = calculateStats(profile);
+
+            if (wasDone) delete appState.completedTasks[taskId];
+            else appState.completedTasks[taskId] = true;
+
+            saveState({ syncCloud: true });
+            const newStats = calculateStats(profile);
+            const dayObj = profile.schedule.find(d => d.day === dayNumber);
+            const dayDone = dayObj && dayObj.tasks.every(t => appState.completedTasks[t.id]);
+            const unlocked = appState.rewards[profile.id].find(r => oldStats.stars < r.points && newStats.stars >= r.points);
+
+            if (!wasDone) {
+                if (unlocked || dayDone) {
+                    playSuccessSound(true);
+                    triggerConfetti(true);
+                    showToast('🏆', `مبروك يا ${profile.name}!`, unlocked ? unlocked.title : `أنهيت اليوم ${dayNumber} بالكامل!`);
+                } else {
+                    playSuccessSound(false);
+                    triggerConfetti(false);
+                    showToast('⭐', `أحسنت يا ${profile.name}!`, '+1 نجمة ذهبية');
+                }
+            }
+            renderAll();
+        }
+
+        function openEditTaskModal(taskId, dayNumber) {
+            const profile = PROFILES[appState.currentProfile];
+            const dayObj = profile.schedule.find(d => d.day === dayNumber);
+            const task = dayObj && dayObj.tasks.find(t => t.id === taskId);
+            if (!task) return;
+
+            const disp = getTaskDisplay(task);
+            editingTaskContext = { taskId };
+            document.getElementById('edit-task-subject-name').value = disp.subjectName;
+            document.getElementById('edit-task-pages').value = disp.pages;
+            document.getElementById('edit-task-modal').classList.add('open');
+        }
+
+        function closeEditTaskModal() {
+            editingTaskContext = null;
+            document.getElementById('edit-task-modal').classList.remove('open');
+        }
+
+        function saveEditedTask() {
+            if (!editingTaskContext) return;
+            const subjName = document.getElementById('edit-task-subject-name').value.trim();
+            const pagesVal = document.getElementById('edit-task-pages').value.trim();
+            appState.customTasks[editingTaskContext.taskId] = {
+                subjectName: subjName || 'مادة دراسية',
+                pages: pagesVal || ''
+            };
+            saveState({ syncCloud: true });
+            closeEditTaskModal();
+            renderAll();
+            showToast('✏️', 'تم حفظ التعديل', 'تم تحديث المهمة وحفظها سحابياً');
+        }
+
+        function setFocusDay(d) {
+            appState.focusDay[appState.currentProfile] = parseInt(d, 10);
+            saveState({ syncCloud: true });
+            renderFocusDay();
+        }
+
+        function changeFocusDay(delta) {
+            const cur = appState.focusDay[appState.currentProfile] || 1;
+            setFocusDay(Math.min(22, Math.max(1, cur + delta)));
+        }
+
+        function saveDayNote() {
+            const pid = appState.currentProfile;
+            const d = appState.focusDay[pid];
+            appState.dayNotes[`${pid}-${d}`] = document.getElementById('focus-day-note').value;
+            saveState({ syncCloud: true });
+            renderDaysGrid();
+            showToast('📝', 'تم حفظ الملاحظة', 'مرتبطة باليوم المختار');
+        }
+
+        function rateDay(rating) {
+            const pid = appState.currentProfile;
+            const d = appState.focusDay[pid];
+            const key = `${pid}-${d}`;
+            appState.dayRatings[key] = appState.dayRatings[key] === rating ? null : rating;
+            saveState({ syncCloud: true });
+            renderFocusDay();
+            renderDaysGrid();
+        }
+
+        function filterDays(type) {
+            appState.filter = type;
+            ['all', 'pending', 'completed'].forEach(t => {
+                document.getElementById(`filter-${t}`).classList.toggle('active', t === type);
+            });
+            renderDaysGrid();
+        }
+
+        function calculateStats(profile) {
+            let totalTasks = 0, completedTasksCount = 0, completedDaysCount = 0;
+            profile.schedule.forEach(dayObj => {
+                let dayDone = true;
+                dayObj.tasks.forEach(task => {
+                    totalTasks++;
+                    if (appState.completedTasks[task.id]) completedTasksCount++;
+                    else dayDone = false;
+                });
+                if (dayDone) completedDaysCount++;
+            });
+            const percentage = totalTasks ? Math.round((completedTasksCount / totalTasks) * 100) : 0;
+            return { totalTasks, completedTasksCount, stars: completedTasksCount, completedDaysCount, percentage };
+        }
+
+        function renderAll() {
+            const profile = PROFILES[appState.currentProfile];
+            const stats = calculateStats(profile);
+
+            document.getElementById('tab-adam').className = `tab-btn ${profile.id === 'adam' ? 'active-adam' : ''}`;
+            document.getElementById('tab-ann').className = `tab-btn ${profile.id === 'ann' ? 'active-ann' : ''}`;
+
+            const banner = document.getElementById('dashboard-banner');
+            banner.className = `banner ${profile.themeClass}`;
+
+            document.getElementById('profile-badge-icon').textContent = profile.icon;
+            document.getElementById('profile-grade').textContent = profile.grade;
+            document.getElementById('profile-greeting').textContent = profile.greeting;
+            document.getElementById('profile-motivation').textContent = profile.motivation;
+
+            document.getElementById('overall-percentage').textContent = `${stats.percentage}%`;
+            document.getElementById('overall-progress-bar').style.width = `${stats.percentage}%`;
+
+            document.getElementById('stat-stars').textContent = stats.stars;
+            document.getElementById('stat-completed-days').textContent = `${stats.completedDaysCount} / 22`;
+            document.getElementById('stat-tasks').textContent = `${stats.completedTasksCount} / ${stats.totalTasks}`;
+
+            document.getElementById('subjects-legend').innerHTML = profile.subjectsSummary.map(item => {
+                const m = SUBJECT_META[item.key];
+                return `<span class="legend-chip" style="background:${m.bg};border-color:${m.border};color:${m.color};">${m.icon} ${m.name}: <strong>${item.total}</strong></span>`;
+            }).join('');
+
+            renderFocusDay();
+            renderRewards(stats.stars);
+            renderDaysGrid();
+        }
+
+        function renderFocusDay() {
+            const profile = PROFILES[appState.currentProfile];
+            const selectedDay = appState.focusDay[profile.id] || 1;
+            const dayObj = profile.schedule.find(d => d.day === selectedDay) || profile.schedule[0];
+
+            document.getElementById('focus-day-select').innerHTML = profile.schedule.map(d => {
+                const done = d.tasks.every(t => appState.completedTasks[t.id]);
+                return `<option value="${d.day}" ${d.day === selectedDay ? 'selected' : ''}>اليوم ${d.day} ${done ? '✅' : ''}</option>`;
+            }).join('');
+
+            document.getElementById('focus-day-tasks').innerHTML = dayObj.tasks.map(task => {
+                const disp = getTaskDisplay(task);
+                const checked = !!appState.completedTasks[task.id];
+                return `
+                    <div class="task-item ${checked ? 'done' : ''}" style="background:${checked ? '#f0fdf4' : disp.bg};border-color:${checked ? '#86efac' : disp.border};">
+                        <label class="task-left">
+                            <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleTask('${task.id}', ${dayObj.day})" class="task-checkbox">
+                            <div class="task-text-done">
+                                <div class="task-subj" style="color:${disp.color};">${disp.icon} ${disp.subjectName}</div>
+                                <div class="task-pages">${disp.pages}</div>
+                            </div>
+                        </label>
+                        <div class="task-actions">
+                            <button onclick="openEditTaskModal('${task.id}', ${dayObj.day})" class="btn-mini-edit">✏️ تعديل</button>
+                            <span class="star-pill">${checked ? 'تمت ⭐' : '+1 ⭐'}</span>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            const key = `${profile.id}-${selectedDay}`;
+            const noteEl = document.getElementById('focus-day-note');
+            if (document.activeElement !== noteEl) noteEl.value = appState.dayNotes[key] || '';
+
+            const rating = appState.dayRatings[key];
+            document.getElementById('rate-excellent').className = `rate-btn ${rating === 'excellent' ? 'active-rate' : ''}`;
+            document.getElementById('rate-good').className = `rate-btn ${rating === 'good' ? 'active-rate' : ''}`;
+        }
+
+        function renderRewards(stars) {
+            const rewards = appState.rewards[appState.currentProfile];
+            const next = rewards.find(r => stars < r.points);
+            if (next) {
+                const prev = rewards[rewards.indexOf(next) - 1]?.points || 0;
+                const pct = Math.min(100, Math.max(0, Math.round(((stars - prev) / (next.points - prev)) * 100)));
+                document.getElementById('next-reward-label').textContent = `الهدف القادم: ${next.points} نجمة`;
+                document.getElementById('next-reward-remaining').textContent = `متبقي ${next.points - stars} نجمة`;
+                document.getElementById('next-reward-bar').style.width = `${pct}%`;
+            } else {
+                document.getElementById('next-reward-label').textContent = 'تم فتح جميع المكافآت 🎉';
+                document.getElementById('next-reward-remaining').textContent = '100%';
+                document.getElementById('next-reward-bar').style.width = '100%';
+            }
+
+            document.getElementById('rewards-list').innerHTML = rewards.map(r => {
+                const unlocked = stars >= r.points;
+                return `
+                    <div class="reward-row ${unlocked ? 'unlocked' : ''}">
+                        <div style="display:flex;align-items:center;gap:10px;">
+                            <span style="font-size:22px;">${unlocked ? '🎉' : r.icon}</span>
+                            <div>
+                                <div style="font-size:13px;font-weight:900;">${r.title}</div>
+                                <div style="font-size:11px;font-weight:700;color:${unlocked ? '#059669' : '#64748b'};">
+                                    ${unlocked ? 'مفتوحة للاستلام ✅' : `تحتاج إلى ${r.points} نجمة`}
+                                </div>
+                            </div>
+                        </div>
+                        <span class="reward-pts">${r.points} ⭐</span>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function renderDaysGrid() {
+            const profile = PROFILES[appState.currentProfile];
+            const list = profile.schedule.filter(d => {
+                const done = d.tasks.every(t => appState.completedTasks[t.id]);
+                if (appState.filter === 'completed') return done;
+                if (appState.filter === 'pending') return !done;
+                return true;
+            });
+
+            document.getElementById('days-grid').innerHTML = list.map(dayObj => {
+                const doneCount = dayObj.tasks.filter(t => appState.completedTasks[t.id]).length;
+                const totalCount = dayObj.tasks.length;
+                const isDone = doneCount === totalCount;
+                const note = appState.dayNotes[`${profile.id}-${dayObj.day}`];
+                const rating = appState.dayRatings[`${profile.id}-${dayObj.day}`];
+
+                return `
+                    <div class="day-card ${isDone ? 'day-done' : ''}">
+                        <div>
+                            <div class="day-card-head">
+                                <div style="display:flex;align-items:center;">
+                                    <span class="day-num-badge">${dayObj.day}</span>
+                                    <strong style="font-size:14px;">${dayObj.day === 22 ? 'اليوم 22 (الختام 🏆)' : `اليوم ${dayObj.day}`}</strong>
+                                </div>
+                                <div style="display:flex;align-items:center;gap:6px;font-size:12px;font-weight:900;">
+                                    ${rating === 'excellent' ? '<span>⭐</span>' : ''}
+                                    ${rating === 'good' ? '<span>👍</span>' : ''}
+                                    <span>${doneCount}/${totalCount}</span>
+                                </div>
+                            </div>
+                            <div class="day-tasks">
+                                ${dayObj.tasks.map(task => {
+                                    const disp = getTaskDisplay(task);
+                                    const checked = !!appState.completedTasks[task.id];
+                                    return `
+                                        <label class="mini-task ${checked ? 'checked' : ''}" style="background:${checked ? '#f1f5f9' : disp.bg};border-color:${disp.border};">
+                                            <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleTask('${task.id}', ${dayObj.day})" style="accent-color:#059669;margin-top:2px;">
+                                            <span class="mini-task-label" style="font-weight:800;color:#1e293b;">
+                                                <strong style="color:${disp.color};">${disp.icon} ${disp.subjectName}:</strong> ${disp.pages}
+                                            </span>
+                                        </label>
+                                    `;
+                                }).join('')}
+                            </div>
+                        </div>
+                        <div class="day-card-foot">
+                            <span style="color:#64748b;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${note ? `📝 ${note}` : (isDone ? 'مكتمل ✅' : 'قيد المتابعة')}</span>
+                            <button onclick="setFocusDay(${dayObj.day});window.scrollTo({top:180,behavior:'smooth'})" class="link-btn no-print">تركيز 🎯</button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function openEditRewardsModal() {
+            const profile = PROFILES[appState.currentProfile];
+            const rewards = appState.rewards[profile.id];
+            document.getElementById('modal-child-name').textContent = profile.name;
+            document.getElementById('edit-rewards-inputs').innerHTML = rewards.map((r, i) => `
+                <div class="modal-field">
+                    <label>${r.icon} مكافأة ${r.points} نجمة</label>
+                    <input type="text" id="reward-input-${i}" value="${r.title}">
+                </div>
+            `).join('');
+            document.getElementById('edit-rewards-modal').classList.add('open');
+        }
+
+        function closeEditRewardsModal() {
+            document.getElementById('edit-rewards-modal').classList.remove('open');
+        }
+
+        function saveEditedRewards() {
+            const pid = appState.currentProfile;
+            appState.rewards[pid].forEach((r, i) => {
+                const v = document.getElementById(`reward-input-${i}`).value.trim();
+                if (v) r.title = v;
+            });
+            saveState({ syncCloud: true });
+            closeEditRewardsModal();
+            renderAll();
+            showToast('🎁', 'تم حفظ الهدايا', 'تم تحديث صندوق المكافآت');
+        }
+
+        function openResetModal() {
+            document.getElementById('reset-child-name').textContent = PROFILES[appState.currentProfile].name;
+            document.getElementById('reset-modal').classList.add('open');
+        }
+
+        function closeResetModal() {
+            document.getElementById('reset-modal').classList.remove('open');
+        }
+
+        function confirmResetProgress() {
+            const pid = appState.currentProfile;
+            Object.keys(appState.completedTasks).forEach(k => { if (k.startsWith(`${pid}-`)) delete appState.completedTasks[k]; });
+            Object.keys(appState.dayNotes).forEach(k => { if (k.startsWith(`${pid}-`)) delete appState.dayNotes[k]; });
+            Object.keys(appState.dayRatings).forEach(k => { if (k.startsWith(`${pid}-`)) delete appState.dayRatings[k]; });
+            appState.focusDay[pid] = 1;
+            saveState({ syncCloud: true });
+            closeResetModal();
+            renderAll();
+            showToast('🔄', 'تمت إعادة الضبط', 'بدأ الجدول من اليوم الأول');
+        }
+
+        loadLocalState();
+        renderAll();
+    </script>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+        import { getFirestore, doc, onSnapshot, setDoc } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyDIlBUS6hHDY3YNl6QV46lzcSOR60ukSfc",
+            authDomain: "kids-tracker-56247.firebaseapp.com",
+            projectId: "kids-tracker-56247",
+            storageBucket: "kids-tracker-56247.firebasestorage.app",
+            messagingSenderId: "119269224599",
+            appId: "1:119269224599:web:48c279f1617b35ae5839d2",
+            measurementId: "G-F06YBETLJF"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+        const docRef = doc(db, "azhar_tracker", "kids_main_data");
+
+        window.syncStateToCloud = async function(state) {
+            try {
+                setCloudBadge('syncing');
+                await setDoc(docRef, {
+                    currentProfile: state.currentProfile,
+                    focusDay: state.focusDay,
+                    completedTasks: state.completedTasks,
+                    customTasks: state.customTasks,
+                    dayNotes: state.dayNotes,
+                    dayRatings: state.dayRatings,
+                    rewards: state.rewards,
+                    updatedAt: Date.now()
+                }, { merge: true });
+                setCloudBadge('synced');
+            } catch (e) {
+                setCloudBadge('error');
+            }
+        };
+
+        onSnapshot(docRef, (snap) => {
+            if (snap.exists()) {
+                const d = snap.data();
+                isApplyingRemoteSnapshot = true;
+                appState = normalizeState({
+                    ...appState,
+                    currentProfile: d.currentProfile || appState.currentProfile,
+                    focusDay: d.focusDay || appState.focusDay,
+                    completedTasks: d.completedTasks || {},
+                    customTasks: d.customTasks || {},
+                    dayNotes: d.dayNotes || {},
+                    dayRatings: d.dayRatings || {},
+                    rewards: d.rewards || appState.rewards
+                });
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+                renderAll();
+                isApplyingRemoteSnapshot = false;
+                setCloudBadge('synced');
+            } else {
+                window.syncStateToCloud(appState);
+            }
+        }, () => setCloudBadge('error'));
+    </script>
+</body>
+</html>
