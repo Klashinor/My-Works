@@ -4,433 +4,1059 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>أبطال الأزهر | جدول المراجعة التفاعلي لآدم وآن</title>
-    <!-- استيراد خط Cairo من Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Canvas Confetti للاحتفالات -->
     <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
-    <!-- Tone.js للمؤثرات الصوتية التشجيعية بدون روابط خارجية -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
 
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        cairo: ['Cairo', 'sans-serif'],
-                    },
-                    colors: {
-                        adam: {
-                            primary: '#2563eb',
-                            secondary: '#0ea5e9',
-                            light: '#eff6ff',
-                            dark: '#1e3a8a',
-                        },
-                        ann: {
-                            primary: '#db2777',
-                            secondary: '#9333ea',
-                            light: '#fdf2f8',
-                            dark: '#831843',
-                        }
-                    }
-                }
-            }
-        }
-    </script>
-
     <style>
+        :root {
+            --bg-grad: linear-gradient(135deg, #f0f9ff 0%, #f8fafc 50%, #fdf4ff 100%);
+            --card-bg: #ffffff;
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+            --border-light: #e2e8f0;
+            --emerald: #059669;
+            --emerald-soft: #ecfdf5;
+            --blue: #2563eb;
+            --pink: #db2777;
+            --amber: #d97706;
+            --amber-soft: #fffbeb;
+            --purple: #7c3aed;
+            --purple-soft: #f5f3ff;
+            --sky: #0284c7;
+            --sky-soft: #f0f9ff;
+            --orange: #ea580c;
+            --orange-soft: #fff7ed;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
         body {
-            font-family: 'Cairo', sans-serif;
-            background: linear-gradient(135deg, #f0f9ff 0%, #f8fafc 50%, #fdf4ff 100%);
+            margin: 0;
+            font-family: 'Cairo', Tahoma, Arial, sans-serif;
+            background: var(--bg-grad);
+            color: var(--text-main);
             min-height: 100vh;
-            overflow-x: hidden;
+            padding-bottom: 64px;
+            line-height: 1.5;
         }
 
-        /* تأثيرات البطاقات والحركة */
-        .card-hover {
-            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-        .card-hover:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 12px 24px -8px rgba(0, 0, 0, 0.12);
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 16px;
         }
 
-        /* شريط التقدم المخطط المتحرك */
-        .progress-striped {
-            background-image: linear-gradient(
-                45deg,
-                rgba(255, 255, 255, 0.2) 25%,
-                transparent 25%,
-                transparent 50%,
-                rgba(255, 255, 255, 0.2) 50%,
-                rgba(255, 255, 255, 0.2) 75%,
-                transparent 75%,
-                transparent
-            );
-            background-size: 1rem 1rem;
-            animation: progress-bar-stripes 1s linear infinite;
+        /* Header */
+        header.top-header {
+            position: sticky;
+            top: 0;
+            z-index: 40;
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid var(--border-light);
+            box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
         }
 
-        @keyframes progress-bar-stripes {
-            0% { background-position: 1rem 0; }
-            100% { background-position: 0 0; }
+        .header-inner {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 12px 0;
         }
 
-        /* تخصيص الـ Checkbox */
-        .custom-checkbox:checked + div {
-            text-decoration: line-through;
-            opacity: 0.7;
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
         }
 
-        /* تنسيقات الطباعة النظيفة */
-        @media print {
-            body {
-                background: white !important;
-                padding: 0 !important;
+        .brand-logo {
+            width: 46px;
+            height: 46px;
+            border-radius: 14px;
+            background: linear-gradient(135deg, #10b981, #0d9488);
+            color: #fff;
+            font-size: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .brand-title-row {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .brand-title {
+            margin: 0;
+            font-size: 20px;
+            font-weight: 900;
+            color: var(--text-main);
+        }
+
+        .brand-sub {
+            margin: 2px 0 0;
+            font-size: 12px;
+            color: var(--text-muted);
+            font-weight: 700;
+        }
+
+        .cloud-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 11px;
+            font-weight: 800;
+            padding: 3px 10px;
+            border-radius: 999px;
+            background: var(--emerald-soft);
+            color: #065f46;
+            border: 1px solid #a7f3d0;
+        }
+
+        .cloud-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #10b981;
+        }
+
+        /* Profile tabs */
+        .profile-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            background: #f1f5f9;
+            padding: 6px;
+            border-radius: 16px;
+            border: 1px solid var(--border-light);
+        }
+
+        .tab-btn {
+            border: none;
+            background: transparent;
+            color: #475569;
+            font-family: inherit;
+            font-weight: 800;
+            font-size: 13px;
+            padding: 9px 14px;
+            border-radius: 12px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: 0.2s;
+        }
+
+        .tab-btn.active-adam {
+            background: var(--blue);
+            color: #fff;
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+        }
+
+        .tab-btn.active-ann {
+            background: var(--pink);
+            color: #fff;
+            box-shadow: 0 4px 12px rgba(219, 39, 119, 0.25);
+        }
+
+        /* Action buttons */
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .btn-icon, .btn-dark, .btn-danger-soft {
+            font-family: inherit;
+            font-weight: 800;
+            font-size: 13px;
+            border: 1px solid var(--border-light);
+            border-radius: 12px;
+            padding: 8px 12px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: 0.2s;
+        }
+
+        .btn-icon {
+            background: #f8fafc;
+            color: #334155;
+        }
+
+        .btn-dark {
+            background: #1e293b;
+            color: #fff;
+            border-color: #1e293b;
+        }
+
+        .btn-danger-soft {
+            background: #fef2f2;
+            color: #dc2626;
+            border-color: #fecaca;
+        }
+
+        main.main-wrap {
+            padding-top: 22px;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        /* Dashboard Banner */
+        .banner {
+            border-radius: 24px;
+            padding: 24px;
+            color: #fff;
+            box-shadow: 0 12px 28px rgba(15, 23, 42, 0.14);
+        }
+
+        .banner.adam-theme {
+            background: linear-gradient(120deg, #2563eb, #1d4ed8, #3730a3);
+        }
+
+        .banner.ann-theme {
+            background: linear-gradient(120deg, #db2777, #be185d, #6b21a8);
+        }
+
+        .banner-grid {
+            display: grid;
+            grid-template-columns: 1.4fr 1fr;
+            gap: 20px;
+            align-items: center;
+        }
+
+        @media (max-width: 900px) {
+            .banner-grid {
+                grid-template-columns: 1fr;
             }
+        }
+
+        .badge-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 4px 12px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 800;
+        }
+
+        .banner h2 {
+            margin: 10px 0 6px;
+            font-size: 26px;
+            font-weight: 900;
+        }
+
+        .banner p {
+            margin: 0;
+            font-size: 14px;
+            opacity: 0.92;
+            font-weight: 600;
+        }
+
+        .progress-wrap {
+            margin-top: 16px;
+        }
+
+        .progress-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 13px;
+            font-weight: 800;
+            margin-bottom: 6px;
+        }
+
+        .progress-pct {
+            font-size: 20px;
+            font-weight: 900;
+            color: #fde047;
+        }
+
+        .progress-track {
+            width: 100%;
+            height: 16px;
+            background: rgba(0, 0, 0, 0.25);
+            border-radius: 999px;
+            padding: 2px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            border-radius: 999px;
+            background: linear-gradient(90deg, #34d399, #facc15, #fbbf24);
+            transition: width 0.4s ease;
+            width: 0%;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+        }
+
+        .stat-box {
+            background: rgba(255, 255, 255, 0.16);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            border-radius: 18px;
+            padding: 14px 10px;
+            text-align: center;
+        }
+
+        .stat-val {
+            font-size: 22px;
+            font-weight: 900;
+            color: #fde047;
+            margin: 4px 0;
+        }
+
+        .stat-lbl {
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        /* Two-column Focus + Rewards */
+        .two-col {
+            display: grid;
+            grid-template-columns: 1.35fr 1fr;
+            gap: 20px;
+        }
+
+        @media (max-width: 960px) {
+            .two-col {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-light);
+            border-radius: 22px;
+            padding: 20px;
+            box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+        }
+
+        .card-head {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding-bottom: 14px;
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+        .card-title-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .icon-box {
+            width: 40px;
+            height: 40px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            flex-shrink: 0;
+        }
+
+        .card-title {
+            margin: 0;
+            font-size: 18px;
+            font-weight: 900;
+        }
+
+        .card-sub {
+            margin: 2px 0 0;
+            font-size: 12px;
+            color: var(--text-muted);
+            font-weight: 700;
+        }
+
+        .day-switcher {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            background: #f1f5f9;
+            padding: 4px;
+            border-radius: 12px;
+        }
+
+        .day-switcher button {
+            border: none;
+            background: #fff;
+            border-radius: 8px;
+            padding: 6px 10px;
+            cursor: pointer;
+            font-weight: 800;
+            color: #334155;
+        }
+
+        .day-switcher select {
+            border: none;
+            background: transparent;
+            font-family: inherit;
+            font-weight: 800;
+            font-size: 13px;
+            padding: 4px 6px;
+            cursor: pointer;
+        }
+
+        .tasks-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            padding: 16px 0;
+        }
+
+        .task-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 12px 14px;
+            border-radius: 16px;
+            border: 1.5px solid var(--border-light);
+            background: #f8fafc;
+        }
+
+        .task-item.done {
+            background: #f0fdf4;
+            border-color: #86efac;
+        }
+
+        .task-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex: 1;
+            cursor: pointer;
+        }
+
+        .task-checkbox {
+            width: 22px;
+            height: 22px;
+            cursor: pointer;
+            accent-color: #059669;
+            flex-shrink: 0;
+        }
+
+        .task-item.done .task-text-done {
+            text-decoration: line-through;
+            opacity: 0.65;
+        }
+
+        .task-subj {
+            font-weight: 900;
+            font-size: 14px;
+        }
+
+        .task-pages {
+            font-weight: 700;
+            font-size: 13px;
+            color: #334155;
+        }
+
+        .task-actions {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-shrink: 0;
+        }
+
+        .star-pill {
+            font-size: 12px;
+            font-weight: 900;
+            padding: 4px 10px;
+            border-radius: 10px;
+            background: #fff;
+            border: 1px solid #e2e8f0;
+        }
+
+        .btn-mini-edit {
+            border: 1px solid #cbd5e1;
+            background: #fff;
+            color: #334155;
+            font-family: inherit;
+            font-size: 11px;
+            font-weight: 800;
+            padding: 4px 8px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .note-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            align-items: center;
+            justify-content: space-between;
+            background: #f8fafc;
+            padding: 12px;
+            border-radius: 16px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .note-input {
+            flex: 1;
+            min-width: 200px;
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+            padding: 8px 12px;
+            font-family: inherit;
+            font-size: 13px;
+            background: #fff;
+        }
+
+        .rate-group {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .rate-btn {
+            font-family: inherit;
+            font-size: 12px;
+            font-weight: 800;
+            padding: 6px 10px;
+            border-radius: 10px;
+            border: 1px solid #cbd5e1;
+            background: #fff;
+            cursor: pointer;
+        }
+
+        .rate-btn.active-rate {
+            background: #fef3c7;
+            border-color: #f59e0b;
+            color: #78350f;
+        }
+
+        /* Rewards */
+        .reward-progress-box {
+            margin: 14px 0;
+            padding: 12px 14px;
+            border-radius: 16px;
+            background: var(--amber-soft);
+            border: 1px solid #fde68a;
+        }
+
+        .reward-progress-top {
+            display: flex;
+            justify-content: space-between;
+            font-size: 12px;
+            font-weight: 800;
+            color: #78350f;
+            margin-bottom: 6px;
+        }
+
+        .reward-bar-bg {
+            height: 10px;
+            background: #fde68a;
+            border-radius: 999px;
+            overflow: hidden;
+        }
+
+        .reward-bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #f59e0b, #ea580c);
+            border-radius: 999px;
+            transition: width 0.35s;
+            width: 0%;
+        }
+
+        .rewards-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .reward-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 10px 12px;
+            border-radius: 14px;
+            border: 1px solid #e2e8f0;
+            background: #f8fafc;
+        }
+
+        .reward-row.unlocked {
+            background: #ecfdf5;
+            border-color: #6ee7b7;
+        }
+
+        .reward-pts {
+            font-size: 12px;
+            font-weight: 900;
+            padding: 4px 10px;
+            border-radius: 10px;
+            background: #e2e8f0;
+            color: #334155;
+            flex-shrink: 0;
+        }
+
+        .reward-row.unlocked .reward-pts {
+            background: #059669;
+            color: #fff;
+        }
+
+        /* Legend */
+        .legend-wrap {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .legend-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .legend-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 12px;
+            border-radius: 12px;
+            border: 1px solid #cbd5e1;
+            font-size: 12px;
+            font-weight: 800;
+            background: #f8fafc;
+        }
+
+        /* 22 Days Grid */
+        .section-top {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 14px;
+        }
+
+        .filter-pills {
+            display: flex;
+            gap: 6px;
+            background: #fff;
+            padding: 5px;
+            border-radius: 14px;
+            border: 1px solid var(--border-light);
+        }
+
+        .filter-btn {
+            border: none;
+            background: transparent;
+            color: #475569;
+            font-family: inherit;
+            font-size: 12px;
+            font-weight: 800;
+            padding: 7px 12px;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+
+        .filter-btn.active {
+            background: #1e293b;
+            color: #fff;
+        }
+
+        .days-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 16px;
+        }
+
+        .day-card {
+            background: #fff;
+            border: 1.5px solid var(--border-light);
+            border-radius: 20px;
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: 0 3px 12px rgba(15, 23, 42, 0.04);
+        }
+
+        .day-card.day-done {
+            border-color: #34d399;
+            background: #fafffc;
+        }
+
+        .day-card-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-bottom: 10px;
+            margin-bottom: 10px;
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+        .day-num-badge {
+            width: 30px;
+            height: 30px;
+            border-radius: 10px;
+            background: #1e293b;
+            color: #fff;
+            font-weight: 900;
+            font-size: 13px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-left: 8px;
+        }
+
+        .day-card.day-done .day-num-badge {
+            background: #059669;
+        }
+
+        .day-tasks {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .mini-task {
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+            padding: 8px 10px;
+            border-radius: 12px;
+            border: 1px solid #e2e8f0;
+            background: #f8fafc;
+            cursor: pointer;
+            font-size: 12px;
+        }
+
+        .mini-task.checked {
+            opacity: 0.7;
+            background: #f1f5f9;
+        }
+
+        .mini-task.checked .mini-task-label {
+            text-decoration: line-through;
+        }
+
+        .day-card-foot {
+            margin-top: 12px;
+            padding-top: 10px;
+            border-top: 1px solid #f1f5f9;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            font-size: 11px;
+            font-weight: 800;
+        }
+
+        .link-btn {
+            border: none;
+            background: none;
+            color: var(--blue);
+            font-family: inherit;
+            font-size: 11px;
+            font-weight: 800;
+            cursor: pointer;
+            padding: 0;
+        }
+
+        /* Modals */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.55);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            z-index: 60;
+        }
+
+        .modal-backdrop.open {
+            display: flex;
+        }
+
+        .modal-box {
+            background: #fff;
+            border-radius: 22px;
+            max-width: 460px;
+            width: 100%;
+            padding: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+        }
+
+        .modal-field {
+            margin-bottom: 12px;
+        }
+
+        .modal-field label {
+            display: block;
+            font-size: 12px;
+            font-weight: 800;
+            margin-bottom: 4px;
+            color: #334155;
+        }
+
+        .modal-field input {
+            width: 100%;
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+            padding: 9px 12px;
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .modal-footer {
+            display: flex;
+            justify-content: flex-end;
+            gap: 8px;
+            margin-top: 16px;
+        }
+
+        .btn-primary {
+            border: none;
+            background: var(--emerald);
+            color: #fff;
+            font-family: inherit;
+            font-weight: 800;
+            font-size: 13px;
+            padding: 9px 16px;
+            border-radius: 12px;
+            cursor: pointer;
+        }
+
+        .btn-secondary {
+            border: 1px solid #cbd5e1;
+            background: #f8fafc;
+            color: #334155;
+            font-family: inherit;
+            font-weight: 800;
+            font-size: 13px;
+            padding: 9px 14px;
+            border-radius: 12px;
+            cursor: pointer;
+        }
+
+        /* Toast */
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%) translateY(20px);
+            background: #0f172a;
+            color: #fff;
+            padding: 12px 18px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            opacity: 0;
+            pointer-events: none;
+            transition: 0.25s;
+            z-index: 70;
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.25);
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        @media print {
             .no-print {
                 display: none !important;
             }
-            .print-only {
-                display: block !important;
+            body {
+                background: #fff;
+                padding: 0;
             }
-            .print-grid {
-                display: grid !important;
-                grid-template-columns: repeat(2, 1fr) !important;
-                gap: 12px !important;
-            }
-            .day-card {
-                break-inside: avoid;
-                border: 1px solid #cbd5e1 !important;
-                box-shadow: none !important;
-                margin-bottom: 10px;
+            .days-grid {
+                grid-template-columns: repeat(2, 1fr);
             }
         }
     </style>
 </head>
-<body class="text-slate-800 antialiased selection:bg-amber-200 selection:text-amber-900 pb-16">
-
-    <!-- الهيدر العلوي -->
-    <header class="bg-white/90 backdrop-blur-md border-b border-slate-200/80 sticky top-0 z-40 shadow-sm no-print">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
-            <div class="flex flex-col md:flex-row items-center justify-between gap-4">
-                <!-- الشعار والعنوان -->
-                <div class="flex items-center gap-3">
-                    <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-600 flex items-center justify-center text-white text-2xl shadow-lg shadow-emerald-500/20">
-                        🕌
+<body>
+    <header class="top-header no-print">
+        <div class="container header-inner">
+            <div class="brand">
+                <div class="brand-logo">🕌</div>
+                <div>
+                    <div class="brand-title-row">
+                        <h1 class="brand-title">أبطال الأزهر الشريف</h1>
+                        <span id="cloud-status-badge" class="cloud-badge">
+                            <span id="cloud-status-dot" class="cloud-dot"></span>
+                            <span id="cloud-status-text">مزامنة سحابية نشطة</span>
+                        </span>
                     </div>
-                    <div>
-                        <div class="flex items-center gap-2 flex-wrap">
-                            <h1 class="text-xl sm:text-2xl font-black bg-gradient-to-l from-slate-900 to-slate-700 bg-clip-text text-transparent">
-                                أبطال الأزهر الشريف
-                            </h1>
-                            <span id="cloud-status-badge" class="inline-flex items-center gap-1.5 text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
-                                <span id="cloud-status-dot" class="w-2 h-2 rounded-full bg-emerald-500"></span>
-                                <span id="cloud-status-text">مزامنة سحابية نشطة</span>
-                            </span>
-                        </div>
-                        <p class="text-xs sm:text-sm text-slate-500 font-semibold">خطة الـ 22 يوماً للتفوق في امتحانات الفصل الدراسي الأول</p>
-                    </div>
+                    <p class="brand-sub">خطة الـ 22 يوماً للتفوق في امتحانات الفصل الدراسي الأول</p>
                 </div>
+            </div>
 
-                <!-- تبويبات التبديل بين آدم وآن -->
-                <div class="flex items-center bg-slate-100 p-1.5 rounded-2xl border border-slate-200 w-full md:w-auto">
-                    <button id="tab-adam" onclick="switchProfile('adam')" class="flex-1 md:flex-initial flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl font-bold text-sm sm:text-base transition-all duration-200 bg-blue-600 text-white shadow-md">
-                        <span>🚀</span>
-                        <span>بطل التحدي: آدم (5 ابتدائي)</span>
-                    </button>
-                    <button id="tab-ann" onclick="switchProfile('ann')" class="flex-1 md:flex-initial flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl font-bold text-sm sm:text-base transition-all duration-200 text-slate-600 hover:text-slate-900">
-                        <span>👑</span>
-                        <span>أميرة الإنجاز: آن (3 ابتدائي)</span>
-                    </button>
-                </div>
+            <div class="profile-tabs">
+                <button id="tab-adam" onclick="switchProfile('adam')" class="tab-btn active-adam">
+                    <span>🚀</span>
+                    <span>بطل التحدي: آدم (5 ابتدائي)</span>
+                </button>
+                <button id="tab-ann" onclick="switchProfile('ann')" class="tab-btn">
+                    <span>👑</span>
+                    <span>أميرة الإنجاز: آن (3 ابتدائي)</span>
+                </button>
+            </div>
 
-                <!-- أزرار التحكم السريعة -->
-                <div class="flex items-center gap-2">
-                    <button onclick="toggleSound()" id="sound-btn" title="تفعيل/كتم الصوت التشجيعي" class="p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 transition-colors">
-                        🔊
-                    </button>
-                    <button onclick="window.print()" title="طباعة الجدول لتعليقه على الحائط" class="flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-sm font-bold transition-colors shadow-sm">
-                        <span>🖨️</span>
-                        <span class="hidden sm:inline">طباعة الجدول</span>
-                    </button>
-                    <button onclick="openResetModal()" title="إعادة ضبط التقدم" class="p-2.5 rounded-xl bg-red-50 hover:bg-red-100 text-red-600 transition-colors">
-                        🔄
-                    </button>
-                </div>
+            <div class="header-actions">
+                <button onclick="toggleSound()" id="sound-btn" class="btn-icon" title="الصوت">🔊</button>
+                <button onclick="window.print()" class="btn-dark">🖨️ طباعة الجدول</button>
+                <button onclick="openResetModal()" class="btn-danger-soft" title="إعادة ضبط">🔄</button>
             </div>
         </div>
     </header>
 
-    <!-- عنوان خاص بالطباعة فقط -->
-    <div class="hidden print-only text-center py-4 border-b-2 border-slate-800 mb-4">
-        <h1 id="print-title" class="text-2xl font-black">جدول المذاكرة والمراجعة - أبطال الأزهر</h1>
-        <p class="text-sm text-slate-600">خطة 22 يوماً لإتمام جميع الكتب الدراسية بتفوق بإذن الله</p>
-    </div>
-
-    <!-- المحتوى الرئيسي -->
-    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 space-y-8">
-
-        <!-- 1. لوحة الإحصائيات والتقدم (Dashboard) -->
-        <section id="dashboard-banner" class="rounded-3xl p-6 sm:p-8 text-white shadow-xl transition-all duration-300 bg-gradient-to-l from-blue-600 via-blue-700 to-indigo-800 relative overflow-hidden">
-            <!-- زخارف خلفية -->
-            <div class="absolute -left-10 -top-10 w-48 h-48 bg-white/10 rounded-full blur-2xl pointer-events-none"></div>
-            <div class="absolute right-1/4 -bottom-16 w-64 h-64 bg-white/10 rounded-full blur-2xl pointer-events-none"></div>
-
-            <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-                <!-- الترحيب وشريط التقدم -->
-                <div class="lg:col-span-7 space-y-4">
-                    <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/20 backdrop-blur-sm text-xs sm:text-sm font-bold">
+    <main class="container main-wrap">
+        <section id="dashboard-banner" class="banner adam-theme">
+            <div class="banner-grid">
+                <div>
+                    <span class="badge-pill">
                         <span id="profile-badge-icon">🚀</span>
                         <span id="profile-grade">الصف الخامس الابتدائي - أزهر شريف</span>
-                    </div>
-                    <h2 id="profile-greeting" class="text-2xl sm:text-3xl font-black leading-tight">
-                        أهلاً يا بطل! مستعد لغزو القمة يا آدم؟ 💪
-                    </h2>
-                    <p id="profile-motivation" class="text-blue-100 text-sm sm:text-base font-medium">
-                        كل صفحة تخلصها بتقربك خطوة من المركز الأول والمكافآت الرائعة!
-                    </p>
+                    </span>
+                    <h2 id="profile-greeting">أهلاً يا بطل! مستعد لغزو القمة يا آدم؟ 💪</h2>
+                    <p id="profile-motivation">5 مواد بأبطالها! كل صفحة بتخلصها بتقربك من التفوق والمكافآت الكبرى.</p>
 
-                    <!-- شريط التقدم الكلي -->
-                    <div class="pt-2 space-y-2">
-                        <div class="flex justify-between items-end text-sm font-bold">
+                    <div class="progress-wrap">
+                        <div class="progress-meta">
                             <span>نسبة الإنجاز الكلية في الخطة</span>
-                            <span id="overall-percentage" class="text-xl font-black text-amber-300">0%</span>
+                            <span id="overall-percentage" class="progress-pct">0%</span>
                         </div>
-                        <div class="w-full h-5 bg-black/25 rounded-full p-1 backdrop-blur-sm">
-                            <div id="overall-progress-bar" class="h-full rounded-full bg-gradient-to-l from-amber-300 via-yellow-400 to-emerald-400 progress-striped transition-all duration-500" style="width: 0%"></div>
+                        <div class="progress-track">
+                            <div id="overall-progress-bar" class="progress-fill"></div>
                         </div>
                     </div>
                 </div>
 
-                <!-- بطاقات الإحصائيات السريعة -->
-                <div class="lg:col-span-5 grid grid-cols-3 gap-3 sm:gap-4">
-                    <div class="bg-white/15 backdrop-blur-md rounded-2xl p-4 text-center border border-white/20">
-                        <div class="text-2xl sm:text-3xl mb-1">⭐</div>
-                        <div id="stat-stars" class="text-2xl sm:text-3xl font-black text-amber-300">0</div>
-                        <div class="text-xs sm:text-sm text-white/90 font-semibold">نجمة مكتسبة</div>
+                <div class="stats-grid">
+                    <div class="stat-box">
+                        <div style="font-size:24px">⭐</div>
+                        <div id="stat-stars" class="stat-val">0</div>
+                        <div class="stat-lbl">نجمة مكتسبة</div>
                     </div>
-                    <div class="bg-white/15 backdrop-blur-md rounded-2xl p-4 text-center border border-white/20">
-                        <div class="text-2xl sm:text-3xl mb-1">✅</div>
-                        <div id="stat-completed-days" class="text-2xl sm:text-3xl font-black text-emerald-300">0 / 22</div>
-                        <div class="text-xs sm:text-sm text-white/90 font-semibold">أيام مكتملة</div>
+                    <div class="stat-box">
+                        <div style="font-size:24px">✅</div>
+                        <div id="stat-completed-days" class="stat-val">0 / 22</div>
+                        <div class="stat-lbl">أيام مكتملة</div>
                     </div>
-                    <div class="bg-white/15 backdrop-blur-md rounded-2xl p-4 text-center border border-white/20">
-                        <div class="text-2xl sm:text-3xl mb-1">📚</div>
-                        <div id="stat-tasks" class="text-2xl sm:text-3xl font-black text-sky-200">0</div>
-                        <div class="text-xs sm:text-sm text-white/90 font-semibold">مهمة منجزة</div>
+                    <div class="stat-box">
+                        <div style="font-size:24px">📚</div>
+                        <div id="stat-tasks" class="stat-val">0</div>
+                        <div class="stat-lbl">مهمة منجزة</div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- 2. قسم التركيز على اليوم الحالي + صندوق المكافآت -->
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 no-print">
-            
-            <!-- بطاقة تركيز اليوم (Today's Focus) -->
-            <section class="lg:col-span-7 bg-white rounded-3xl p-6 shadow-md border border-slate-200/80 flex flex-col justify-between">
-                <div>
-                    <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-100">
-                        <div class="flex items-center gap-2.5">
-                            <span class="w-10 h-10 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center text-xl">🎯</span>
-                            <div>
-                                <h3 class="text-lg sm:text-xl font-black text-slate-800">مهام اليوم المحددة</h3>
-                                <p class="text-xs text-slate-500 font-semibold">ركز على مهام هذا اليوم فقط لتحقق إنجازاً رائعاً!</p>
-                            </div>
-                        </div>
-
-                        <!-- أزرار التنقل بين الأيام -->
-                        <div class="flex items-center gap-2 bg-slate-100 p-1 rounded-xl">
-                            <button onclick="changeFocusDay(-1)" class="p-2 rounded-lg hover:bg-white text-slate-700 font-bold transition shadow-sm" title="اليوم السابق">
-                                ◀
-                            </button>
-                            <select id="focus-day-select" onchange="setFocusDay(this.value)" class="bg-transparent font-extrabold text-sm text-slate-800 px-2 py-1 focus:outline-none cursor-pointer">
-                                <!-- يتم تعبئتها بالجافاسكريبت -->
-                            </select>
-                            <button onclick="changeFocusDay(1)" class="p-2 rounded-lg hover:bg-white text-slate-700 font-bold transition shadow-sm" title="اليوم التالي">
-                                ▶
-                            </button>
+        <div class="two-col no-print">
+            <section class="card">
+                <div class="card-head">
+                    <div class="card-title-group">
+                        <div class="icon-box" style="background:#fef3c7;color:#d97706;">🎯</div>
+                        <div>
+                            <h3 class="card-title">مهام اليوم المحددة</h3>
+                            <p class="card-sub">علّم على المهمة عند إنجازها أو اضغط "تعديل" لتغيير نصها مباشرة</p>
                         </div>
                     </div>
 
-                    <!-- قائمة مهام اليوم المختار -->
-                    <div id="focus-day-tasks" class="py-5 space-y-3">
-                        <!-- يتم توليد المهام هنا -->
+                    <div class="day-switcher">
+                        <button onclick="changeFocusDay(-1)" title="السابق">◀</button>
+                        <select id="focus-day-select" onchange="setFocusDay(this.value)"></select>
+                        <button onclick="changeFocusDay(1)" title="التالي">▶</button>
                     </div>
                 </div>
 
-                <!-- تقييم ولي الأمر وملاحظة سريعة لليوم -->
-                <div class="pt-4 border-t border-slate-100 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 bg-slate-50 p-3.5 rounded-2xl">
-                    <div class="flex items-center gap-2 flex-1">
-                        <span class="text-lg">📝</span>
-                        <input type="text" id="focus-day-note" onchange="saveDayNote()" placeholder="أضف ملاحظة تشجيعية من بابا أو ماما لهذا اليوم..." class="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-xs sm:text-sm focus:outline-none focus:border-blue-500">
-                    </div>
-                    <div class="flex items-center gap-1.5 justify-end">
-                        <span class="text-xs font-bold text-slate-500 ml-1">التقييم:</span>
-                        <button onclick="rateDay('excellent')" id="rate-excellent" class="px-3 py-1.5 rounded-xl text-xs font-bold border transition bg-white hover:bg-amber-50 border-slate-200">
-                            ممتاز ⭐
-                        </button>
-                        <button onclick="rateDay('good')" id="rate-good" class="px-3 py-1.5 rounded-xl text-xs font-bold border transition bg-white hover:bg-emerald-50 border-slate-200">
-                            جيد 👍
-                        </button>
+                <div id="focus-day-tasks" class="tasks-list"></div>
+
+                <div class="note-bar">
+                    <input type="text" id="focus-day-note" onchange="saveDayNote()" placeholder="أضف ملاحظة تشجيعية من بابا أو ماما لهذا اليوم..." class="note-input">
+                    <div class="rate-group">
+                        <span style="font-size:12px;font-weight:800;color:#64748b;">التقييم:</span>
+                        <button onclick="rateDay('excellent')" id="rate-excellent" class="rate-btn">ممتاز ⭐</button>
+                        <button onclick="rateDay('good')" id="rate-good" class="rate-btn">جيد 👍</button>
                     </div>
                 </div>
             </section>
 
-            <!-- صندوق المكافآت والتحفيز (Rewards Store) -->
-            <section class="lg:col-span-5 bg-white rounded-3xl p-6 shadow-md border border-slate-200/80 flex flex-col justify-between">
-                <div>
-                    <div class="flex items-center justify-between pb-4 border-b border-slate-100">
-                        <div class="flex items-center gap-2.5">
-                            <span class="w-10 h-10 rounded-2xl bg-purple-100 text-purple-600 flex items-center justify-center text-xl">🎁</span>
-                            <div>
-                                <h3 class="text-lg sm:text-xl font-black text-slate-800">صندوق المكافآت</h3>
-                                <p class="text-xs text-slate-500 font-semibold">اجمع النجوم وافتح هداياك التشجيعية!</p>
-                            </div>
-                        </div>
-                        <button onclick="openEditRewardsModal()" class="text-xs font-bold px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 transition flex items-center gap-1">
-                            <span>✏️</span>
-                            <span>تعديل الهدايا</span>
-                        </button>
-                    </div>
-
-                    <!-- شريط التقدم نحو المكافأة القادمة -->
-                    <div class="my-4 p-3.5 rounded-2xl bg-gradient-to-l from-amber-50 to-orange-50 border border-amber-200/70">
-                        <div class="flex justify-between items-center text-xs font-bold text-amber-900 mb-1.5">
-                            <span id="next-reward-label">المكافأة القادمة: 25 نجمة</span>
-                            <span id="next-reward-remaining">متبقي 25 نجمة</span>
-                        </div>
-                        <div class="w-full h-3 bg-amber-200/60 rounded-full overflow-hidden">
-                            <div id="next-reward-bar" class="h-full bg-gradient-to-l from-amber-500 to-orange-500 rounded-full transition-all duration-500" style="width: 0%"></div>
+            <section class="card">
+                <div class="card-head">
+                    <div class="card-title-group">
+                        <div class="icon-box" style="background:#ede9fe;color:#7c3aed;">🎁</div>
+                        <div>
+                            <h3 class="card-title">صندوق المكافآت</h3>
+                            <p class="card-sub">اجمع النجوم وافتح هداياك التشجيعية</p>
                         </div>
                     </div>
+                    <button onclick="openEditRewardsModal()" class="btn-secondary">✏️ تعديل الهدايا</button>
+                </div>
 
-                    <!-- قائمة المكافآت -->
-                    <div id="rewards-list" class="space-y-2.5">
-                        <!-- يتم توليد المكافآت هنا -->
+                <div class="reward-progress-box">
+                    <div class="reward-progress-top">
+                        <span id="next-reward-label">الهدف القادم: 25 نجمة</span>
+                        <span id="next-reward-remaining">متبقي 25 نجمة</span>
+                    </div>
+                    <div class="reward-bar-bg">
+                        <div id="next-reward-bar" class="reward-bar-fill"></div>
                     </div>
                 </div>
 
-                <div class="mt-4 pt-3 border-t border-slate-100 text-center">
-                    <p class="text-xs text-slate-500 font-semibold">💡 كل مادة يتم إنجازها تمنحك <span class="text-amber-600 font-black">+1 نجمة</span> ذهبية!</p>
-                </div>
+                <div id="rewards-list" class="rewards-list"></div>
+
+                <p style="margin:14px 0 0;text-align:center;font-size:12px;font-weight:700;color:#64748b;">
+                    💡 كل مادة يتم إنجازها تمنحك <strong style="color:#d97706">+1 نجمة</strong> ذهبية
+                </p>
             </section>
         </div>
 
-        <!-- 3. دليل ألوان المواد والملخص -->
-        <section class="bg-white rounded-3xl p-5 shadow-sm border border-slate-200/80">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                <div class="flex items-center gap-2">
-                    <span class="text-xl">📚</span>
-                    <h3 class="font-black text-slate-800 text-base sm:text-lg">خريطة المواد الدراسية وعدد الصفحات:</h3>
+        <section class="card">
+            <div class="legend-wrap">
+                <div style="display:flex;align-items:center;gap:8px;">
+                    <span style="font-size:20px">📚</span>
+                    <h3 style="margin:0;font-size:16px;font-weight:900;">خريطة المواد الدراسية وعدد الصفحات:</h3>
                 </div>
-                <div id="subjects-legend" class="flex flex-wrap items-center gap-2.5">
-                    <!-- يتم تعبئتها ديناميكياً حسب الطالب -->
-                </div>
+                <div id="subjects-legend" class="legend-chips"></div>
             </div>
         </section>
 
-        <!-- 4. الجدول الكامل لـ 22 يوماً -->
-        <section class="space-y-4">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 no-print">
-                <div class="flex items-center gap-2.5">
-                    <span class="w-10 h-10 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center text-xl">📅</span>
+        <section>
+            <div class="section-top no-print">
+                <div class="card-title-group">
+                    <div class="icon-box" style="background:#d1fae5;color:#059669;">📅</div>
                     <div>
-                        <h3 class="text-xl font-black text-slate-800">الجدول الكامل (22 يوماً)</h3>
-                        <p class="text-xs sm:text-sm text-slate-500 font-semibold">اضغط على أي مادة عند الانتهاء منها لتسجيل النجمة فوراً</p>
+                        <h3 class="card-title">الجدول الكامل (22 يوماً)</h3>
+                        <p class="card-sub">جميع الأيام والمواد متاحة أمامك بالكامل</p>
                     </div>
                 </div>
 
-                <!-- فلتر العرض -->
-                <div class="flex items-center gap-2 bg-white p-1.5 rounded-2xl border border-slate-200 shadow-sm self-start">
-                    <button onclick="filterDays('all')" id="filter-all" class="px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold bg-slate-800 text-white transition">الكل (22)</button>
-                    <button onclick="filterDays('pending')" id="filter-pending" class="px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold text-slate-600 hover:bg-slate-100 transition">المتبقية ⏳</button>
-                    <button onclick="filterDays('completed')" id="filter-completed" class="px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold text-slate-600 hover:bg-slate-100 transition">المكتملة ✅</button>
-                </div>
-            </div>
-
-            <!-- شبكة الأيام الـ 22 -->
-            <div id="days-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5 print-grid">
-                <!-- يتم توليد الـ 22 بطاقة هنا -->
-            </div>
-        </section>
-    </main>
-
-    <!-- نافذة تعديل المكافآت (Modal) -->
-    <div id="edit-rewards-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
-        <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-100 animate-fade-in">
-            <div class="flex items-center justify-between pb-4 border-b border-slate-100">
-                <h3 class="text-xl font-black text-slate-800 flex items-center gap-2">
-                    <span>🎁</span>
-                    <span>تخصيص مكافآت <span id="modal-child-name">آدم</span></span>
-                </h3>
-                <button onclick="closeEditRewardsModal()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600 font-bold">✕</button>
-            </div>
-            <p class="text-xs text-slate-500 mt-2 mb-4 font-semibold">يمكنك كتابة المكافآت التي تناسب طفلك وسيتم حفظها تلقائياً على السحابة:</p>
-            
-            <div id="edit-rewards-inputs" class="space-y-3">
-                <!-- حقول تعديل المكافآت -->
-            </div>
-
-            <div class="mt-6 flex items-center justify-end gap-2">
-                <button onclick="closeEditRewardsModal()" class="px-4 py-2.5 rounded-xl text-sm font-bold text-slate-600 hover:bg-slate-100 transition">إلغاء</button>
-                <button onclick="saveEditedRewards()" class="px-5 py-2.5 rounded-xl text-sm font-bold bg-emerald-600 hover:bg-emerald-700 text-white shadow-md transition">حفظ المكافآت ✅</button>
-            </div>
-        </div>
-    </div>
-
-    <!-- نافذة تأكيد إعادة الضبط -->
-    <div id="reset-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
-        <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl text-center">
-            <div class="w-14 h-14 rounded-full bg-red-100 text-red-600 flex items-center justify-center text-3xl mx-auto mb-3">⚠️</div>
-            <h3 class="text-xl font-black text-slate-800 mb-2">إعادة ضبط التقدم؟</h3>
-            <p class="text-sm text-slate-600 mb-6 font-medium">هل أنت متأكد من مسح جميع علامات الصح والنجوم المسجلة لـ <span id="reset-child-name" class="font-bold text-slate-900">آدم</span> والبدء من جديد؟</p>
-            <div class="flex items-center justify-center gap-3">
-                <button onclick="closeResetModal()" class="flex-1 py-2.5 rounded-xl text-sm font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 transition">تراجع</button>
-                <button onclick="confirmResetProgress()" class="flex-1 py-2.5 rounded-xl text-sm font-bold bg-red-600 hover:bg-red-700 text-white shadow-md transition">نعم، ابدأ من جديد</button>
-            </div>
-        </div>
-    </div>
-
-    <!-- رسالة تنبيه منبثقة (Toast Notification) -->
-    <div id="toast-notification" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 transform translate-y-4">
-        <div class="bg-slate-900/95 backdrop-blur-md text-white px-6 py-3.5 rounded-2xl shadow-2xl flex items-center gap-3 border border-white/10">
-            <span id="toast-icon" class="text-2xl">🎉</span>
-            <div>
-                <div id="toast-title" class="font-black text-sm">أحسنت يا بطل!</div>
-                <div id="toast-message" class="text-xs text-slate-300 font-semibold">تم إنجاز المهمة بنجاح</div>
-            </div>
-        </div>
-    </div>
-
-    <!-- سكربت الجداول والواجهة -->
-    <script>
-        // ==========================================
-        // 1. تعريف المواد والألوان لكل طفل
-        // ==========================================
-        const SUBJECT_META = {
-            arabic: {
-                name: 'اللغة العربية',
-                icon: '📖',
-                bg: 'bg-emerald-50',
-                border: 'border-emerald-200',
-                badge: 'bg-emerald-100 text-emerald-800 border-emerald-300',
-                accent: 'text-emerald-700'
-            },
-            english: {
-                name: 'اللغة الإنجليزية',
-                icon: '🔤',
-                bg: 'bg-sky-50',
-                border: 'border-sky-200',
-                badge: 'bg-sky-100 text-sky-800 border-sky-300',
-                accent: 'text-sky-700'
-            },
-            math: {
-                name: 'الرياضيات',
-                icon: '📐',
-                bg: 'bg-orange-50',
-                border: 'border-orange-200',
-                badge: 'bg-orange-100 text-
+                <div class="filter-pills">
+                    <button onclick="filterDays('all')" id="filter-all" class="filter-btn active">الكل (22)</button>
+                    <button onclick="filterDays('pending')" id="filter-pending" class="filter-btn">المتبق
