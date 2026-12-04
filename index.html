@@ -23,12 +23,6 @@
             --pink: #db2777;
             --amber: #d97706;
             --amber-soft: #fffbeb;
-            --purple: #7c3aed;
-            --purple-soft: #f5f3ff;
-            --sky: #0284c7;
-            --sky-soft: #f0f9ff;
-            --orange: #ea580c;
-            --orange-soft: #fff7ed;
         }
 
         * {
@@ -1176,11 +1170,11 @@
 
         function generateAdamDailyRewards() {
             const gifts = [
-                'ستيكرات أبطال مميزة 🌟', 'اختيار مشروبك المفضل 🥤', 'لعب 15 دقيقة إضافية 🎮', 'مكعبات تركيب / ألغاز 🧩',
-                'آيس كريم لذيذ 🍦', 'قصة مصورة جديدة 📚', 'شوكولاتة مفضلة 🍫', 'لعب 20 دقيقة على الجهاز 📱',
+                'ستيكرات أبطال مميزة 🌟', 'اختيار مشروبك المفضل 🥤', 'لعب 15 دقيقة إضافية 📱', 'مكعبات تركيب / ألغاز 🧩',
+                'آيس كريم لذيذ 🍦', 'قصة مصورة جديدة 📚', 'شوكولاتة مفضلة 🍫', 'لعب 20 دقيقة على الموبايل 📱',
                 'اختيار وجبة خفيفة مفضلة 🍿', 'ساعة ذكية / إكسسوار أبطال ⚡', 'نزهة قصيرة بالسيارة 🚗', 'لعبة ذكاء أو متاهات 🧠',
                 'أدوات رسم وتلوين 🎨', 'اختيار لعبة جماعية مع الأسرة 🎲', 'مفاجأة حلوى مميزة 🧁', 'لعب 30 دقيقة على الموبايل 📱',
-                'اختيار فيلم السهرة 🎬', 'هدية صغيرة من اختيار آدم 🎁', 'شهادة تفوق أسبوعية 🏅', 'الهدية الكبرى لختام الـ 20 يوماً 🏆👑'
+                'اختيار فيلم السهرة 🎬', 'هدية صغيرة من اختيار آدم 🎁', 'شهادة تفوق أسبوعية 🏅', 'الهدية الختامية: اللعبة العربية 🚗🎁'
             ];
             return gifts.map((title, idx) => ({
                 points: (idx + 1) * 5,
@@ -1253,6 +1247,7 @@
 
         const STORAGE_KEY = 'azhar_study_tracker_v2';
         let isApplyingRemoteSnapshot = false;
+        let pendingCloudWrite = false;
         let editingTaskContext = null;
 
         let appState = {
@@ -1380,18 +1375,18 @@
             document.getElementById('sound-btn').textContent = appState.soundEnabled ? '🔊' : '🔇';
         }
 
+        // استخدام false بدلاً من delete حتى لا تظل المفاتيح القديمة في السحابة مع { merge: true }
         function toggleTask(taskId, dayNumber) {
             const profile = PROFILES[appState.currentProfile];
             const wasDone = !!appState.completedTasks[taskId];
             const oldStats = calculateStats(profile);
 
-            if (wasDone) delete appState.completedTasks[taskId];
-            else appState.completedTasks[taskId] = true;
+            appState.completedTasks[taskId] = !wasDone;
 
             saveState({ syncCloud: true });
             const newStats = calculateStats(profile);
             const dayObj = profile.schedule.find(d => d.day === dayNumber);
-            const dayDone = dayObj && dayObj.tasks.every(t => appState.completedTasks[t.id]);
+            const dayDone = dayObj && dayObj.tasks.every(t => !!appState.completedTasks[t.id]);
             const unlocked = appState.rewards[profile.id].find(r => oldStats.stars < r.points && newStats.stars >= r.points);
 
             if (!wasDone) {
@@ -1404,6 +1399,8 @@
                     triggerConfetti(false);
                     showToast('⭐', `أحسنت يا ${profile.name}!`, '+1 نجمة ذهبية');
                 }
+            } else {
+                showToast('↩️', 'تم إلغاء التحديد', 'تم تحديث الحالة وحفظها');
             }
             renderAll();
         }
@@ -1485,7 +1482,7 @@
                 let dayDone = true;
                 dayObj.tasks.forEach(task => {
                     totalTasks++;
-                    if (appState.completedTasks[task.id]) completedTasksCount++;
+                    if (!!appState.completedTasks[task.id]) completedTasksCount++;
                     else dayDone = false;
                 });
                 if (dayDone) completedDaysCount++;
@@ -1542,7 +1539,7 @@
             const dayObj = profile.schedule.find(d => d.day === selectedDay) || profile.schedule[0];
 
             document.getElementById('focus-day-select').innerHTML = profile.schedule.map(d => {
-                const done = d.tasks.every(t => appState.completedTasks[t.id]);
+                const done = d.tasks.every(t => !!appState.completedTasks[t.id]);
                 return `<option value="${d.day}" ${d.day === selectedDay ? 'selected' : ''}>اليوم ${d.day} ${done ? '✅' : ''}</option>`;
             }).join('');
 
@@ -1613,14 +1610,14 @@
         function renderDaysGrid() {
             const profile = PROFILES[appState.currentProfile];
             const list = profile.schedule.filter(d => {
-                const done = d.tasks.every(t => appState.completedTasks[t.id]);
+                const done = d.tasks.every(t => !!appState.completedTasks[t.id]);
                 if (appState.filter === 'completed') return done;
                 if (appState.filter === 'pending') return !done;
                 return true;
             });
 
             document.getElementById('days-grid').innerHTML = list.map(dayObj => {
-                const doneCount = dayObj.tasks.filter(t => appState.completedTasks[t.id]).length;
+                const doneCount = dayObj.tasks.filter(t => !!appState.completedTasks[t.id]).length;
                 const totalCount = dayObj.tasks.length;
                 const isDone = doneCount === totalCount;
                 const note = appState.dayNotes[`${profile.id}-${dayObj.day}`];
@@ -1705,9 +1702,9 @@
 
         function confirmResetProgress() {
             const pid = appState.currentProfile;
-            Object.keys(appState.completedTasks).forEach(k => { if (k.startsWith(`${pid}-`)) delete appState.completedTasks[k]; });
-            Object.keys(appState.dayNotes).forEach(k => { if (k.startsWith(`${pid}-`)) delete appState.dayNotes[k]; });
-            Object.keys(appState.dayRatings).forEach(k => { if (k.startsWith(`${pid}-`)) delete appState.dayRatings[k]; });
+            Object.keys(appState.completedTasks).forEach(k => { if (k.startsWith(`${pid}-`)) appState.completedTasks[k] = false; });
+            Object.keys(appState.dayNotes).forEach(k => { if (k.startsWith(`${pid}-`)) appState.dayNotes[k] = ''; });
+            Object.keys(appState.dayRatings).forEach(k => { if (k.startsWith(`${pid}-`)) appState.dayRatings[k] = null; });
             appState.focusDay[pid] = 1;
             saveState({ syncCloud: true });
             closeResetModal();
@@ -1723,8 +1720,9 @@
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
         import { getFirestore, doc, onSnapshot, setDoc } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
+        // ضع مفتاح Web API Key الخاص بك هنا مكان YOUR_FIREBASE_API_KEY
         const firebaseConfig = {
-            apiKey: "AIzaSyCh6BK9aYBELivJtXCkQokvNRIIiIVOp0I",
+            apiKey: "YOUR_FIREBASE_API_KEY",
             authDomain: "kids-tracker-56247.firebaseapp.com",
             projectId: "kids-tracker-56247",
             storageBucket: "kids-tracker-56247.firebasestorage.app",
@@ -1748,6 +1746,7 @@
                 return;
             }
             try {
+                pendingCloudWrite = true;
                 setCloudBadge('syncing');
                 await setDoc(docRef, {
                     currentProfile: state.currentProfile,
@@ -1759,14 +1758,19 @@
                     rewards: state.rewards,
                     updatedAt: Date.now()
                 }, { merge: true });
+                pendingCloudWrite = false;
                 setCloudBadge('synced');
             } catch (e) {
+                pendingCloudWrite = false;
                 setCloudBadge('error');
             }
         };
 
         if (docRef) {
             onSnapshot(docRef, (snap) => {
+                // تجاهل اللقطات المحلية غير المكتملة أو أثناء إرسال تعديل جديد لمنع رجوع العلامات القديمة
+                if (snap.metadata.hasPendingWrites || pendingCloudWrite) return;
+
                 if (snap.exists()) {
                     const d = snap.data();
                     isApplyingRemoteSnapshot = true;
