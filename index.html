@@ -587,6 +587,9 @@
             display: flex;
             flex-direction: column;
             gap: 8px;
+            max-height: 360px;
+            overflow-y: auto;
+            padding-left: 4px;
         }
 
         .reward-row {
@@ -647,7 +650,7 @@
             background: #f8fafc;
         }
 
-        /* 22 Days Grid */
+        /* Days Grid */
         .section-top {
             display: flex;
             flex-wrap: wrap;
@@ -801,8 +804,10 @@
         .modal-box {
             background: #fff;
             border-radius: 22px;
-            max-width: 460px;
+            max-width: 480px;
             width: 100%;
+            max-height: 85vh;
+            overflow-y: auto;
             padding: 20px;
             box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
         }
@@ -912,18 +917,18 @@
                             <span id="cloud-status-text">مزامنة سحابية نشطة</span>
                         </span>
                     </div>
-                    <p class="brand-sub">خطة الـ 22 يوماً للتفوق في امتحانات الفصل الدراسي الأول</p>
+                    <p id="header-plan-subtitle" class="brand-sub">خطة المراجعة المكثفة للامتحانات (20 يوماً لآدم / 22 يوماً لآن)</p>
                 </div>
             </div>
 
             <div class="profile-tabs">
                 <button id="tab-adam" onclick="switchProfile('adam')" class="tab-btn active-adam">
                     <span>🚀</span>
-                    <span>بطل التحدي: آدم (5 ابتدائي)</span>
+                    <span>بطل التحدي: آدم (5 ابتدائي - 20 يوم)</span>
                 </button>
                 <button id="tab-ann" onclick="switchProfile('ann')" class="tab-btn">
                     <span>👑</span>
-                    <span>أميرة الإنجاز: آن (3 ابتدائي)</span>
+                    <span>أميرة الإنجاز: آن (3 ابتدائي - 22 يوم)</span>
                 </button>
             </div>
 
@@ -944,7 +949,7 @@
                         <span id="profile-grade">الصف الخامس الابتدائي - أزهر شريف</span>
                     </span>
                     <h2 id="profile-greeting">أهلاً يا بطل! مستعد لغزو القمة يا آدم؟ 💪</h2>
-                    <p id="profile-motivation">5 مواد بأبطالها! كل صفحة بتخلصها بتقربك من التفوق والمكافآت الكبرى.</p>
+                    <p id="profile-motivation">خطة الـ 20 يوماً للامتحانات! كل صفحة بتخلصها بتقربك من التفوق ومكافآتك اليومية.</p>
 
                     <div class="progress-wrap">
                         <div class="progress-meta">
@@ -965,7 +970,7 @@
                     </div>
                     <div class="stat-box">
                         <div style="font-size:24px">✅</div>
-                        <div id="stat-completed-days" class="stat-val">0 / 22</div>
+                        <div id="stat-completed-days" class="stat-val">0 / 20</div>
                         <div class="stat-lbl">أيام مكتملة</div>
                     </div>
                     <div class="stat-box">
@@ -1013,7 +1018,7 @@
                         <div class="icon-box" style="background:#ede9fe;color:#7c3aed;">🎁</div>
                         <div>
                             <h3 class="card-title">صندوق المكافآت</h3>
-                            <p class="card-sub">اجمع النجوم وافتح هداياك التشجيعية</p>
+                            <p id="rewards-sub" class="card-sub">مكافأة لكل يوم مع آدم (20 مكافأة)</p>
                         </div>
                     </div>
                     <button onclick="openEditRewardsModal()" class="btn-secondary">✏️ تعديل الهدايا</button>
@@ -1021,8 +1026,8 @@
 
                 <div class="reward-progress-box">
                     <div class="reward-progress-top">
-                        <span id="next-reward-label">الهدف القادم: 25 نجمة</span>
-                        <span id="next-reward-remaining">متبقي 25 نجمة</span>
+                        <span id="next-reward-label">الهدف القادم: 5 نجوم</span>
+                        <span id="next-reward-remaining">متبقي 5 نجوم</span>
                     </div>
                     <div class="reward-bar-bg">
                         <div id="next-reward-bar" class="reward-bar-fill"></div>
@@ -1041,7 +1046,7 @@
             <div class="legend-wrap">
                 <div style="display:flex;align-items:center;gap:8px;">
                     <span style="font-size:20px">📚</span>
-                    <h3 style="margin:0;font-size:16px;font-weight:900;">خريطة المواد الدراسية وعدد الصفحات:</h3>
+                    <h3 style="margin:0;font-size:16px;font-weight:900;">خريطة صفحات الامتحانات للمراجعة:</h3>
                 </div>
                 <div id="subjects-legend" class="legend-chips"></div>
             </div>
@@ -1052,13 +1057,13 @@
                 <div class="card-title-group">
                     <div class="icon-box" style="background:#d1fae5;color:#059669;">📅</div>
                     <div>
-                        <h3 class="card-title">الجدول الكامل (22 يوماً)</h3>
+                        <h3 id="schedule-section-title" class="card-title">الجدول الكامل (20 يوماً)</h3>
                         <p class="card-sub">جميع الأيام والمواد متاحة أمامك بالكامل</p>
                     </div>
                 </div>
 
                 <div class="filter-pills">
-                    <button onclick="filterDays('all')" id="filter-all" class="filter-btn active">الكل (22)</button>
+                    <button onclick="filterDays('all')" id="filter-all" class="filter-btn active">الكل</button>
                     <button onclick="filterDays('pending')" id="filter-pending" class="filter-btn">المتبقية ⏳</button>
                     <button onclick="filterDays('completed')" id="filter-completed" class="filter-btn">المكتملة ✅</button>
                 </div>
@@ -1131,41 +1136,57 @@
             social: { name: 'الدراسات الاجتماعية', icon: '🌍', color: '#b45309', bg: '#fffbeb', border: '#fde68a' }
         };
 
-        function generateAdamSchedule() {
+        function distributePages(startPage, totalPages, days) {
+            const base = Math.floor(totalPages / days);
+            const rem = totalPages % days;
+            const out = [];
+            let cur = startPage;
+            for (let d = 1; d <= days; d++) {
+                const cnt = base + (d <= rem ? 1 : 0);
+                const end = cur + cnt - 1;
+                out.push({ day: d, start: cur, end, count: cnt });
+                cur = end + 1;
+            }
+            return out;
+        }
+
+        function generateAdamSchedule20Days() {
+            const sci = distributePages(40, 42, 20);
+            const mth = distributePages(34, 31, 20);
+            const eng = distributePages(33, 48, 20);
+            const soc = distributePages(86, 31, 20);
+            const arb = distributePages(54, 33, 20);
+
             const days = [];
-            let socStart = 1;
-            for (let d = 1; d <= 22; d++) {
-                const tasks = [];
-                if (d <= 21) {
-                    tasks.push({ id: `adam-d${d}-arabic`, subject: 'arabic', pages: `ص ${(d - 1) * 4 + 1} إلى ${d * 4} (4 صفحات)` });
-                    tasks.push({ id: `adam-d${d}-english`, subject: 'english', pages: `ص ${(d - 1) * 4 + 1} إلى ${d * 4} (4 صفحات)` });
-                } else {
-                    tasks.push({ id: `adam-d${d}-arabic`, subject: 'arabic', pages: `ص 85 إلى 87 + مراجعة نهائية 🌟` });
-                    tasks.push({ id: `adam-d${d}-english`, subject: 'english', pages: `ص 85 + مراجعة نهائية 🌟` });
-                }
-
-                if (d <= 20) {
-                    tasks.push({ id: `adam-d${d}-science`, subject: 'science', pages: `ص ${(d - 1) * 4 + 1} إلى ${d * 4} (4 صفحات)` });
-                } else if (d === 21) {
-                    tasks.push({ id: `adam-d${d}-science`, subject: 'science', pages: `ص 81 إلى 82 (ختام الكتاب!)` });
-                } else {
-                    tasks.push({ id: `adam-d${d}-science`, subject: 'science', pages: `مراجعة شاملة على المنهج 🌟` });
-                }
-
-                const socCount = d <= 7 ? 6 : 5;
-                const socEnd = socStart + socCount - 1;
-                tasks.push({ id: `adam-d${d}-social`, subject: 'social', pages: `ص ${socStart} إلى ${socEnd}${d === 22 ? ' (ختام + مراجعة 🌟)' : ` (${socCount} صفحات)`}` });
-                socStart = socEnd + 1;
-
-                if (d <= 21) {
-                    tasks.push({ id: `adam-d${d}-math`, subject: 'math', pages: `ص ${(d - 1) * 3 + 1} إلى ${d * 3} (3 صفحات)` });
-                } else {
-                    tasks.push({ id: `adam-d${d}-math`, subject: 'math', pages: `مراجعة شاملة وحل نموذج امتحان 🌟` });
-                }
-
-                days.push({ day: d, tasks });
+            for (let i = 0; i < 20; i++) {
+                const d = i + 1;
+                days.push({
+                    day: d,
+                    tasks: [
+                        { id: `adam-d${d}-science`, subject: 'science', pages: `ص ${sci[i].start} إلى ${sci[i].end} (${sci[i].count} ص)` },
+                        { id: `adam-d${d}-math`, subject: 'math', pages: `ص ${mth[i].start} إلى ${mth[i].end} (${mth[i].count} ص)` },
+                        { id: `adam-d${d}-english`, subject: 'english', pages: `ص ${eng[i].start} إلى ${eng[i].end} (${eng[i].count} ص)` },
+                        { id: `adam-d${d}-social`, subject: 'social', pages: `ص ${soc[i].start} إلى ${soc[i].end} (${soc[i].count} ص)` },
+                        { id: `adam-d${d}-arabic`, subject: 'arabic', pages: `ص ${arb[i].start} إلى ${arb[i].end} (${arb[i].count} ص)` }
+                    ]
+                });
             }
             return days;
+        }
+
+        function generateAdamDailyRewards() {
+            const gifts = [
+                'ستيكرات أبطال مميزة 🌟', 'اختيار مشروبك المفضل 🥤', 'لعب 15 دقيقة إضافية 🎮', 'مكعبات تركيب / ألغاز 🧩',
+                'آيس كريم لذيذ 🍦', 'قصة مصورة جديدة 📚', 'شوكولاتة مفضلة 🍫', 'لعب 20 دقيقة على الجهاز 📱',
+                'اختيار وجبة خفيفة مفضلة 🍿', 'ساعة ذكية / إكسسوار أبطال ⚡', 'نزهة قصيرة بالسيارة 🚗', 'لعبة ذكاء أو متاهات 🧠',
+                'أدوات رسم وتلوين 🎨', 'اختيار لعبة جماعية مع الأسرة 🎲', 'مفاجأة حلوى مميزة 🧁', 'لعب 30 دقيقة على الموبايل 📱',
+                'اختيار فيلم السهرة 🎬', 'هدية صغيرة من اختيار آدم 🎁', 'شهادة تفوق أسبوعية 🏅', 'الهدية الكبرى لختام الـ 20 يوماً 🏆👑'
+            ];
+            return gifts.map((title, idx) => ({
+                points: (idx + 1) * 5,
+                title: `اليوم ${idx + 1}: ${title}`,
+                icon: idx === 19 ? '👑' : (idx >= 14 ? '🥇' : (idx >= 7 ? '🥈' : '🥉'))
+            }));
         }
 
         function generateAnnSchedule() {
@@ -1190,29 +1211,26 @@
             adam: {
                 id: 'adam',
                 name: 'آدم',
-                grade: 'الصف الخامس الابتدائي - أزهر شريف',
+                totalDays: 20,
+                grade: 'الصف الخامس الابتدائي - أزهر شريف (خطة 20 يوماً)',
                 icon: '🚀',
-                greeting: 'أهلاً يا بطل! مستعد لغزو القمة يا آدم؟ 💪',
-                motivation: '5 مواد بأبطالها! كل صفحة بتخلصها بتقربك من التفوق والمكافآت الكبرى.',
+                greeting: 'أهلاً يا بطل! خطة الـ 20 يوماً للامتحانات جاهزة يا آدم؟ 💪',
+                motivation: 'كل يوم له مكافأته! خلّص صفحات الامتحانات المحددة واجمع نجومك.',
                 themeClass: 'adam-theme',
                 subjectsSummary: [
-                    { key: 'arabic', total: '87 صفحة' },
-                    { key: 'english', total: '85 صفحة' },
-                    { key: 'science', total: '82 صفحة' },
-                    { key: 'social', total: '117 صفحة' },
-                    { key: 'math', total: '63 صفحة' }
+                    { key: 'science', total: '42 ص (من ص 40 إلى 81)' },
+                    { key: 'math', total: '31 ص (من ص 34 إلى 64)' },
+                    { key: 'english', total: '48 ص (من ص 33 إلى 80)' },
+                    { key: 'social', total: '31 ص (من ص 86 إلى 116)' },
+                    { key: 'arabic', total: '33 ص (من ص 54 إلى 86)' }
                 ],
-                schedule: generateAdamSchedule(),
-                defaultRewards: [
-                    { points: 25, title: 'اللعب على الموبايل 30 دقيقة 📱', icon: '🥉' },
-                    { points: 50, title: 'آيس كريم أو شوكولاتة مفضلة 🍫🍦', icon: '🥈' },
-                    { points: 80, title: 'اختيار فيلم السهرة مع الأسرة 🍿🎬', icon: '🥇' },
-                    { points: 110, title: 'الهدية الختامية: اللعبة العربية 🚗🎁', icon: '👑' }
-                ]
+                schedule: generateAdamSchedule20Days(),
+                defaultRewards: generateAdamDailyRewards()
             },
             ann: {
                 id: 'ann',
                 name: 'آن',
+                totalDays: 22,
                 grade: 'الصف الثالث الابتدائي - أزهر شريف',
                 icon: '👑',
                 greeting: 'أهلاً بأميرتنا الجميلة آن! جاهزة لجمع النجوم؟ ✨',
@@ -1233,7 +1251,7 @@
             }
         };
 
-        const STORAGE_KEY = 'azhar_study_tracker_v1';
+        const STORAGE_KEY = 'azhar_study_tracker_v2';
         let isApplyingRemoteSnapshot = false;
         let editingTaskContext = null;
 
@@ -1262,8 +1280,12 @@
                 dayNotes: (parsed && parsed.dayNotes) || {},
                 dayRatings: (parsed && parsed.dayRatings) || {},
                 rewards: {
-                    adam: (parsed && parsed.rewards && parsed.rewards.adam) || JSON.parse(JSON.stringify(PROFILES.adam.defaultRewards)),
-                    ann: (parsed && parsed.rewards && parsed.rewards.ann) || JSON.parse(JSON.stringify(PROFILES.ann.defaultRewards))
+                    adam: (parsed && parsed.rewards && Array.isArray(parsed.rewards.adam) && parsed.rewards.adam.length)
+                        ? parsed.rewards.adam
+                        : JSON.parse(JSON.stringify(PROFILES.adam.defaultRewards)),
+                    ann: (parsed && parsed.rewards && Array.isArray(parsed.rewards.ann) && parsed.rewards.ann.length)
+                        ? parsed.rewards.ann
+                        : JSON.parse(JSON.stringify(PROFILES.ann.defaultRewards))
                 }
             };
         }
@@ -1419,14 +1441,15 @@
         }
 
         function setFocusDay(d) {
-            appState.focusDay[appState.currentProfile] = parseInt(d, 10);
+            const maxDays = PROFILES[appState.currentProfile].totalDays;
+            appState.focusDay[appState.currentProfile] = Math.min(maxDays, Math.max(1, parseInt(d, 10)));
             saveState({ syncCloud: true });
             renderFocusDay();
         }
 
         function changeFocusDay(delta) {
             const cur = appState.focusDay[appState.currentProfile] || 1;
-            setFocusDay(Math.min(22, Math.max(1, cur + delta)));
+            setFocusDay(cur + delta);
         }
 
         function saveDayNote() {
@@ -1473,6 +1496,9 @@
 
         function renderAll() {
             const profile = PROFILES[appState.currentProfile];
+            if ((appState.focusDay[profile.id] || 1) > profile.totalDays) {
+                appState.focusDay[profile.id] = 1;
+            }
             const stats = calculateStats(profile);
 
             document.getElementById('tab-adam').className = `tab-btn ${profile.id === 'adam' ? 'active-adam' : ''}`;
@@ -1490,8 +1516,15 @@
             document.getElementById('overall-progress-bar').style.width = `${stats.percentage}%`;
 
             document.getElementById('stat-stars').textContent = stats.stars;
-            document.getElementById('stat-completed-days').textContent = `${stats.completedDaysCount} / 22`;
+            document.getElementById('stat-completed-days').textContent = `${stats.completedDaysCount} / ${profile.totalDays}`;
             document.getElementById('stat-tasks').textContent = `${stats.completedTasksCount} / ${stats.totalTasks}`;
+
+            document.getElementById('rewards-sub').textContent = profile.id === 'adam'
+                ? 'مكافأة لكل يوم مع آدم (20 مكافأة)'
+                : 'اجمع النجوم وافتح هداياك التشجيعية';
+
+            document.getElementById('schedule-section-title').textContent = `الجدول الكامل (${profile.totalDays} يوماً)`;
+            document.getElementById('filter-all').textContent = `الكل (${profile.totalDays})`;
 
             document.getElementById('subjects-legend').innerHTML = profile.subjectsSummary.map(item => {
                 const m = SUBJECT_META[item.key];
@@ -1546,7 +1579,8 @@
             const rewards = appState.rewards[appState.currentProfile];
             const next = rewards.find(r => stars < r.points);
             if (next) {
-                const prev = rewards[rewards.indexOf(next) - 1]?.points || 0;
+                const idx = rewards.indexOf(next);
+                const prev = idx > 0 ? rewards[idx - 1].points : 0;
                 const pct = Math.min(100, Math.max(0, Math.round(((stars - prev) / (next.points - prev)) * 100)));
                 document.getElementById('next-reward-label').textContent = `الهدف القادم: ${next.points} نجمة`;
                 document.getElementById('next-reward-remaining').textContent = `متبقي ${next.points - stars} نجمة`;
@@ -1591,6 +1625,7 @@
                 const isDone = doneCount === totalCount;
                 const note = appState.dayNotes[`${profile.id}-${dayObj.day}`];
                 const rating = appState.dayRatings[`${profile.id}-${dayObj.day}`];
+                const isLastDay = dayObj.day === profile.totalDays;
 
                 return `
                     <div class="day-card ${isDone ? 'day-done' : ''}">
@@ -1598,7 +1633,7 @@
                             <div class="day-card-head">
                                 <div style="display:flex;align-items:center;">
                                     <span class="day-num-badge">${dayObj.day}</span>
-                                    <strong style="font-size:14px;">${dayObj.day === 22 ? 'اليوم 22 (الختام 🏆)' : `اليوم ${dayObj.day}`}</strong>
+                                    <strong style="font-size:14px;">${isLastDay ? `اليوم ${dayObj.day} (الختام 🏆)` : `اليوم ${dayObj.day}`}</strong>
                                 </div>
                                 <div style="display:flex;align-items:center;gap:6px;font-size:12px;font-weight:900;">
                                     ${rating === 'excellent' ? '<span>⭐</span>' : ''}
@@ -1689,7 +1724,7 @@
         import { getFirestore, doc, onSnapshot, setDoc } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
         const firebaseConfig = {
-            apiKey: "AIzaSyA9zobJmpY_1YfLKajz-g4qZs1YeMSDf8s",
+            apiKey: "YOUR_FIREBASE_API_KEY",
             authDomain: "kids-tracker-56247.firebaseapp.com",
             projectId: "kids-tracker-56247",
             storageBucket: "kids-tracker-56247.firebasestorage.app",
@@ -1698,11 +1733,20 @@
             measurementId: "G-F06YBETLJF"
         };
 
-        const app = initializeApp(firebaseConfig);
-        const db = getFirestore(app);
-        const docRef = doc(db, "azhar_tracker", "kids_main_data");
+        const isPlaceholderKey = !firebaseConfig.apiKey || firebaseConfig.apiKey === "YOUR_FIREBASE_API_KEY";
+        const app = isPlaceholderKey ? null : initializeApp(firebaseConfig);
+        const db = app ? getFirestore(app) : null;
+        const docRef = db ? doc(db, "azhar_tracker", "kids_main_data") : null;
+
+        if (isPlaceholderKey) {
+            setCloudBadge('error');
+        }
 
         window.syncStateToCloud = async function(state) {
+            if (!docRef) {
+                setCloudBadge('error');
+                return;
+            }
             try {
                 setCloudBadge('syncing');
                 await setDoc(docRef, {
@@ -1721,28 +1765,30 @@
             }
         };
 
-        onSnapshot(docRef, (snap) => {
-            if (snap.exists()) {
-                const d = snap.data();
-                isApplyingRemoteSnapshot = true;
-                appState = normalizeState({
-                    ...appState,
-                    currentProfile: d.currentProfile || appState.currentProfile,
-                    focusDay: d.focusDay || appState.focusDay,
-                    completedTasks: d.completedTasks || {},
-                    customTasks: d.customTasks || {},
-                    dayNotes: d.dayNotes || {},
-                    dayRatings: d.dayRatings || {},
-                    rewards: d.rewards || appState.rewards
-                });
-                localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
-                renderAll();
-                isApplyingRemoteSnapshot = false;
-                setCloudBadge('synced');
-            } else {
-                window.syncStateToCloud(appState);
-            }
-        }, () => setCloudBadge('error'));
+        if (docRef) {
+            onSnapshot(docRef, (snap) => {
+                if (snap.exists()) {
+                    const d = snap.data();
+                    isApplyingRemoteSnapshot = true;
+                    appState = normalizeState({
+                        ...appState,
+                        currentProfile: d.currentProfile || appState.currentProfile,
+                        focusDay: d.focusDay || appState.focusDay,
+                        completedTasks: d.completedTasks || {},
+                        customTasks: d.customTasks || {},
+                        dayNotes: d.dayNotes || {},
+                        dayRatings: d.dayRatings || {},
+                        rewards: d.rewards || appState.rewards
+                    });
+                    localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+                    renderAll();
+                    isApplyingRemoteSnapshot = false;
+                    setCloudBadge('synced');
+                } else {
+                    window.syncStateToCloud(appState);
+                }
+            }, () => setCloudBadge('error'));
+        }
     </script>
 </body>
 </html>
