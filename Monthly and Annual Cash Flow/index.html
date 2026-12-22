@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>التدفق النقدي 2027 - م. كمال لاشين</title>
+<style>
+:root{--bg:#eef3f6;--card:#fff;--tx:#12263a;--ln:#c3d2dc;--head:#14466b;--in:#1b7a5a;--out:#b23a48}
+body{margin:0;padding:16px;background:var(--bg);color:var(--tx);font-family:Tahoma,Arial,sans-serif;font-size:14px}
+header{background:var(--head);color:#fff;padding:14px;border-radius:6px;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+header input{background:transparent;color:#fff;border:0;border-bottom:1px dashed #fff;font:inherit;padding:4px}
+#title{font-size:20px;font-weight:bold;flex:1;min-width:220px}
+.bar{margin:12px 0;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+button{font:inherit;padding:7px 12px;border:1px solid var(--head);background:#fff;color:var(--head);border-radius:4px;cursor:pointer}
+button:hover:not(:disabled){background:var(--head);color:#fff}
+button:disabled{opacity:.45;cursor:not-allowed}
+.del{border-color:var(--out);color:var(--out);padding:3px 8px}
+.wrap{overflow-x:auto;background:var(--card);border:1px solid var(--ln);border-radius:6px}
+table{border-collapse:collapse;width:100%;white-space:nowrap}
+th,td{border:1px solid var(--ln);padding:4px 6px;text-align:center}
+th{background:var(--head);color:#fff}
+td input{width:76px;border:0;font:inherit;text-align:center;background:transparent;color:inherit}
+td input.name{width:170px;text-align:right}
+input:focus{outline:2px solid #e0a100}
+tfoot td,.b{font-weight:bold;background:#f3f7f9}
+h2{margin:20px 0 8px;font-size:17px}
+.in{color:var(--in)}.out{color:var(--out)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;margin-top:12px}
+.cards div{background:var(--card);border:1px solid var(--ln);border-radius:6px;padding:10px}
+.cards b{display:block;font-size:20px;margin-top:4px}
+#authBox{max-width:380px;margin:60px auto;background:var(--card);border:1px solid var(--ln);border-radius:8px;padding:20px}
+#authBox h3{margin:0 0 12px;color:var(--head)}
+#authBox input{width:100%;box-sizing:border-box;padding:9px;margin-bottom:10px;border:1px solid var(--ln);border-radius:4px;font:inherit}
+#authMsg{color:var(--out);min-height:20px;margin-top:8px}
+#app{display:none}
+.role-badge{background:#fff;color:var(--head);padding:4px 10px;border-radius:999px;font-size:12px;font-weight:bold}
+@media print{@page{size:A4 landscape;margin:8mm}.bar,.x,#authBox{display:none}body{padding:0;background:#fff;font-size:9px}td input{width:48px}td input.name{width:100px}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+</head>
+<body>
+
+<div id="authBox">
+  <h3>تسجيل الدخول - التدفق النقدي</h3>
+  <input id="email" type="email" placeholder="البريد الإلكتروني" autocomplete="username">
+  <input id="password" type="password" placeholder="كلمة المرور" autocomplete="current-password">
+  <button id="loginBtn" style="width:100%">دخول</button>
+  <div id="authMsg"></div>
+</div>
+
+<div id="app">
+  <header>
+    <input id="title" aria-label="عنوان التقرير">
+    <label>السنة <input id="year" size="5"></label>
+    <label>العملة <input id="cur" size="8"></label>
+    <label>رصيد أول المدة <input id="open" type="number" size="9"></label>
+    <span class="role-badge" id="userBadge"></span>
+    <button id="logoutBtn">خروج</button>
+  </header>
+  <div class="bar">
+    <button id="save">حفظ على السحابة</button>
+    <button id="exp">تصدير نسخة احتياطية</button>
+    <button id="impb">استيراد نسخة</button><input type="file" id="imp" accept=".json" hidden>
+    <button id="csv">تصدير إلى Excel</button>
+    <button onclick="print()">طباعة / PDF</button>
+    <button id="zero">تصفير المبالغ</button>
+    <button id="reset">استعادة المثال</button>
+    <span id="msg" role="status"></span>
+  </div>
+  <div class="cards" id="cards"></div>
+  <h2 class="in">الإيرادات (المقبوضات)</h2><div class="wrap"><table id="inc"></table></div>
+  <div class="bar"><button data-add="inc">+ إضافة بند إيراد</button></div>
+  <h2 class="out">المصروفات (المدفوعات)</h2><div class="wrap"><table id="ex"></table></div>
+  <div class="bar"><button data-add="ex">+ إضافة بند مصروف</button></div>
+  <h2>بيان العجز والفائض الشهري والسنوي</h2><div class="wrap"><table id="sum"></table></div>
+  <p class="x">زر ⇇ ينسخ مبلغ يناير إلى باقي شهور البند. اضغط «حفظ على السحابة» بعد التعديل.</p>
+</div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+import { getFirestore, doc, getDoc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyCh6BK9aYBELivJtXCkQokvNRIIiIVOp0I",
+  authDomain: "kids-tracker-56247.firebaseapp.com",
+  projectId: "kids-tracker-56247",
+  storageBucket: "kids-tracker-56247.firebasestorage.app",
+  messagingSenderId: "119269224599",
+  appId: "1:119269224599:web:48c279f1617b35ae5839d2",
+  measurementId: "G-F06YBETLJF"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+const M=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'],KEY='cashflow-kamal';
+const r=(n,v)=>({n,v:v.split(' ').map(x=>x*1000)});
+const sample=()=>({title:'التدفق النقدي للمهندس كمال لاشين',year:'2027',cur:'جنيه مصري',open:50000,
+inc:[r('أتعاب التصميمات الهندسية','60 45 80 70 90 55 40 45 85 95 100 120'),
+r('الإشراف على التنفيذ','40 40 45 50 50 45 35 35 50 55 60 60'),
+r('استشارات ومعاينات','15 10 20 18 22 12 10 8 20 25 22 30'),
+r('إيرادات أخرى','0 0 5 0 0 8 0 0 0 6 0 10')],
+ex:[r('مرتبات المساعدين','45 45 45 45 45 45 50 50 50 50 50 65'),
+r('إيجار المكتب','15 15 15 15 15 15 16 16 16 16 16 16'),
+r('كهرباء ومياه وإنترنت','4 4 4 5 6 7 8 8 7 5 4 4'),
+r('انتقالات ووقود','8 7 9 9 10 8 7 7 9 10 10 11'),
+r('أجهزة وبرامج هندسية','30 0 0 10 0 0 45 0 0 0 0 0'),
+r('ضرائب وتأمينات','12 12 35 12 12 12 12 12 12 12 12 12'),
+r('مصروفات منزلية وشخصية','25 25 40 45 30 35 30 40 35 25 25 30'),
+r('نثريات وطوارئ','5 4 6 5 7 5 6 5 6 5 5 8')]});
+const $=id=>document.getElementById(id);
+let D=sample(), userRole='accountant', canEdit=false, unsubDoc=null;
+try{const s=localStorage.getItem(KEY);if(s)D=JSON.parse(s)}catch(e){}
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
+const f=n=>Number(n||0).toLocaleString('en-US',{maximumFractionDigits:2});
+const add=a=>a.reduce((x,y)=>x+y,0);
+const col=k=>M.map((_,i)=>add(D[k].map(x=>x.v[i])));
+const head=a=>'<thead><tr>'+a.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead>';
+const cells=a=>a.map(x=>'<td>'+f(x)+'</td>').join('');
+const say=t=>{$('msg').textContent=t};
+
+function applyPermissions(){
+  canEdit = (userRole === 'admin' || userRole === 'finance_manager');
+  ['save','impb','zero','reset'].forEach(id=>{ if($(id)) $(id).disabled = !canEdit; });
+  document.querySelectorAll('[data-add],[data-fill],[data-del]').forEach(el=>el.disabled = !canEdit);
+  document.querySelectorAll('#app input').forEach(inp=>inp.disabled = !canEdit);
+}
+
+function draw(){
+ ['title','year','cur','open'].forEach(k=>$(k).value=D[k]);
+ ['inc','ex'].forEach(k=>{
+  $(k).innerHTML=head(['البند',...M,'الإجمالي السنوي','<span class="x">إجراء</span>'])+'<tbody>'+D[k].map((x,j)=>
+  `<tr><td><input class="name" data-k="${k}" data-j="${j}" value="${esc(x.n)}"></td>`+
+  x.v.map((v,i)=>`<td><input type="number" data-k="${k}" data-j="${j}" data-i="${i}" value="${v}" aria-label="${M[i]}"></td>`).join('')+
+  `<td class="b" id="${k}${j}"></td><td class="x"><button data-fill="${k}" data-j="${j}" title="نسخ يناير لكل الشهور">⇇</button> <button class="del" data-del="${k}" data-j="${j}">حذف</button></td></tr>`).join('')+`</tbody><tfoot id="${k}f"></tfoot>`});
+ calc();
+ applyPermissions();
+}
+function summary(){
+ const I=col('inc'),E=col('ex'),N=I.map((x,i)=>x-E[i]);let b=+D.open;
+ const O=[],C=[];N.forEach(n=>{O.push(b);b+=n;C.push(b)});
+ return{I,E,N,O,C};
+}
+function calc(){
+ const{I,E,N,O,C}=summary(),ti=add(I),te=add(E),t=ti-te;
+ ['inc','ex'].forEach(k=>{
+  D[k].forEach((x,j)=>$(k+j).textContent=f(add(x.v)));
+  const c=col(k);$(k+'f').innerHTML='<tr><td>الإجمالي</td>'+cells([...c,add(c)])+'<td class="x"></td></tr>'});
+ const sg=a=>a.map(x=>`<td class="${x<0?'out':'in'}">${f(x)}</td>`).join('');
+ const row=(n,h)=>`<tr><td class="b">${n}</td>${h}</tr>`;
+ $('sum').innerHTML=head(['البيان',...M,'السنوي'])+'<tbody>'+
+  row('رصيد أول المدة',cells([...O,+D.open]))+
+  row('إجمالي الإيرادات',cells([...I,ti]))+
+  row('إجمالي المصروفات',cells([...E,te]))+
+  row('الفائض / (العجز)',sg([...N,t]))+
+  row('الحالة',[...N,t].map(x=>`<td class="${x<0?'out':'in'}">${x>0?'فائض':x<0?'عجز':'تعادل'}</td>`).join(''))+
+  row('رصيد آخر المدة',sg([...C,+D.open+t]))+'</tbody>';
+ const card=(n,v,c)=>`<div>${n}<b class="${c}">${f(v)}</b><small>${esc(D.cur)}</small></div>`;
+ $('cards').innerHTML=card('إيرادات '+esc(D.year),ti,'in')+card('مصروفات '+esc(D.year),te,'out')+
+  card(t<0?'العجز السنوي':'الفائض السنوي',t,t<0?'out':'in')+card('رصيد آخر العام',+D.open+t,+D.open+t<0?'out':'in')+
+  `<div>شهور العجز<b class="out">${N.filter(x=>x<0).length}</b><small>${M.filter((_,i)=>N[i]<0).join('، ')||'لا يوجد'}</small></div>`;
+}
+
+document.addEventListener('input',e=>{
+ if(!canEdit)return;
+ const t=e.target,d=t.dataset;
+ if(d.k){const x=D[d.k][d.j];if(d.i===undefined)x.n=t.value;else x.v[d.i]=+t.value||0}
+ else if(['title','year','cur','open'].includes(t.id))D[t.id]=t.id==='open'?+t.value||0:t.value;
+ else return;
+ say('تغييرات غير محفوظة');calc()
+});
+
+let armed;
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(!canEdit && (b.dataset.add||b.dataset.fill||b.dataset.del||b.id==='zero'||b.id==='reset'||b.id==='save'||b.id==='impb'))return;
+ const d=b.dataset,danger=d.del||b.id==='zero'||b.id==='reset';
+ if(danger&&armed!==b){armed=b;say('اضغط الزر مرة أخرى للتأكيد');return}
+ armed=null;
+ if(d.add)D[d.add].push({n:'بند جديد',v:Array(12).fill(0)});
+ else if(d.del)D[d.del].splice(d.j,1);
+ else if(d.fill){const v=D[d.fill][d.j].v;v.fill(v[0])}
+ else if(b.id==='zero'){[...D.inc,...D.ex].forEach(x=>x.v.fill(0));D.open=0}
+ else if(b.id==='reset')D=sample();
+ else return;
+ say('تغييرات غير محفوظة');draw()
+});
+
+function down(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click()}
+
+$('save').onclick=async()=>{
+ if(!canEdit){say('ليس لديك صلاحية التعديل');return}
+ try{
+  localStorage.setItem(KEY,JSON.stringify(D));
+  await setDoc(doc(db,'cash_flow','2027'),{...D,updatedAt:new Date().toISOString(),updatedBy:auth.currentUser?.uid||''},{merge:true});
+  say('تم الحفظ على Firestore');
+ }catch(e){say('تعذر الحفظ السحابي - تحقق من الصلاحيات')}
+};
+$('exp').onclick=()=>down('cashflow-'+D.year+'.json',JSON.stringify(D),'application/json');
+$('impb').onclick=()=>{if(canEdit)$('imp').click()};
+$('imp').onchange=async e=>{try{const x=JSON.parse(await e.target.files[0].text());if(!x.inc||!x.ex)throw 0;D=x;draw();say('تم الاستيراد (اضغط حفظ على السحابة)')}catch(err){say('الملف غير صالح')}e.target.value=''};
+$('csv').onclick=()=>{const{I,E,N,O,C}=summary(),q=s=>'"'+String(s).replace(/"/g,'""')+'"';
+ const L=(n,a)=>[q(n),...a].join(',');
+ down('cashflow-'+D.year+'.csv','\ufeff'+[L(D.title,[]),L('البند',[...M,'الإجمالي']),'الإيرادات',...D.inc.map(x=>L(x.n,[...x.v,add(x.v)])),'المصروفات',...D.ex.map(x=>L(x.n,[...x.v,add(x.v)])),
+ L('رصيد أول المدة',[...O,D.open]),L('إجمالي الإيرادات',[...I,add(I)]),L('إجمالي المصروفات',[...E,add(E)]),L('الفائض / العجز',[...N,add(N)]),L('رصيد آخر المدة',[...C,C[11]])].join('\n'),'text/csv')};
+
+$('loginBtn').onclick=async()=>{
+ $('authMsg').textContent='';
+ try{
+  await signInWithEmailAndPassword(auth,$('email').value.trim(),$('password').value);
+ }catch(err){
+  $('authMsg').textContent='بيانات الدخول غير صحيحة أو الحساب غير مفعل';
+ }
+};
+$('logoutBtn').onclick=()=>signOut(auth);
+
+onAuthStateChanged(auth,async(user)=>{
+ if(unsubDoc){unsubDoc();unsubDoc=null;}
+ if(!user){
+  $('app').style.display='none';
+  $('authBox').style.display='block';
+  return;
+ }
+ try{
+  const snap = await getDoc(doc(db,'users',user.uid));
+  userRole = snap.exists() ? (snap.data().role || 'accountant') : 'accountant';
+ }catch(e){
+  userRole = 'accountant';
+ }
+ $('userBadge').textContent = `${user.email} | ${userRole}`;
+ $('authBox').style.display='none';
+ $('app').style.display='block';
+ draw();
+ unsubDoc = onSnapshot(doc(db,'cash_flow','2027'),(s)=>{
+  if(s.exists()){
+   const data = s.data();
+   if(data.inc && data.ex){
+    D = {title:data.title??D.title,year:String(data.year??D.year),cur:data.cur??D.cur,open:Number(data.open??0),inc:data.inc,ex:data.ex};
+    localStorage.setItem(KEY,JSON.stringify(D));
+    draw();
+    say('تمت المزامنة من Firestore');
+   }
+  }
+ });
+});
+</script>
+</body>
+</html>
