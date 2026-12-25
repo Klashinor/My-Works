@@ -706,6 +706,7 @@
                             <input id="coa-search" type="text" placeholder="بحث بالكود أو الاسم..." class="px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-blue-500 outline-none bg-white w-52">
                             <button onclick="openAddAccountModal()" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold transition flex items-center gap-2 shrink-0"><i class="fa-solid fa-plus"></i><span>إضافة حساب</span></button>
                             <button onclick="openAddGroupModal()" class="px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-bold transition flex items-center gap-2 shrink-0"><i class="fa-solid fa-folder-plus"></i><span>إضافة مجموعة</span></button>
+                            <button onclick="restoreDefaultBranches()" class="px-4 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-sm font-bold transition flex items-center gap-2"><i class="fa-solid fa-code-branch"></i> استكمال الفروع</button>
                             <button onclick="printSection('شجرة الحسابات - معهد كن KN Institute')" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-sm font-bold transition flex items-center gap-2 shrink-0"><i class="fa-solid fa-print"></i><span>طباعة</span></button>
                         </div>
                     </div>
@@ -1483,6 +1484,17 @@
             }, 'إضافة الفرع');
         }
         ensureBranches();
+
+        function restoreDefaultBranches() {
+            showConfirm('استكمال الفروع الأساسية', 'ستُضاف الفروع الأساسية لكل حساب ليس له فروع حالياً. حساباتك وقيودك الحالية لا تتغير. هل تريد المتابعة؟', () => {
+                const before = CHART_OF_ACCOUNTS.length;
+                CHART_OF_ACCOUNTS.forEach(a => { if (!a.parent && !CHART_OF_ACCOUNTS.some(x => x.parent === a.code)) delete a.branched; });
+                ensureBranches();
+                afterCOAChange();
+                const n = CHART_OF_ACCOUNTS.length - before;
+                showToast(n ? 'تمت إضافة ' + n + ' فرعاً.' : 'كل الفروع الأساسية موجودة بالفعل.', n ? 'success' : 'info');
+            });
+        }
 
         // أكواد خاصة تعتمد عليها حسابات المتاجرة
         const sumBy = (bal, pred, dir) => Object.values(bal).filter(pred).reduce((t, a) => t + (dir === 'd' ? a.debit - a.credit : a.credit - a.debit), 0);
@@ -3488,7 +3500,7 @@ function ledgerHead() {
                     resetUndo();
                 }
                 if (d.inventorySettings) { inventorySettings = { opening: +d.inventorySettings.opening || 0, closing: +d.inventorySettings.closing || 0 }; localStorage.setItem(INVENTORY_STORAGE_KEY, JSON.stringify(inventorySettings)); }
-                if (d.coa?.groups && d.coa?.accounts) { COA_GROUPS = d.coa.groups; CHART_OF_ACCOUNTS.length = 0; d.coa.accounts.forEach(a => CHART_OF_ACCOUNTS.push(a)); localStorage.setItem(COA_KEY, JSON.stringify(d.coa)); }
+                if (d.coa?.groups && d.coa?.accounts) { COA_GROUPS = d.coa.groups; CHART_OF_ACCOUNTS.length = 0; d.coa.accounts.forEach(a => CHART_OF_ACCOUNTS.push(a)); ensureBranches(); }
                 if (d.assets?.assets) { fixedAssets = d.assets.assets; depDefaults = d.assets.defaults || {}; assetSeq = d.assets.seq || fixedAssets.length; if (d.assets.year) depYear = d.assets.year; localStorage.setItem(ASSETS_KEY, JSON.stringify(d.assets)); }
                 if (d.warehouse && Array.isArray(d.warehouse.items)) { WH = d.warehouse; localStorage.setItem(WH_KEY, JSON.stringify(WH)); }
                 refreshAccountSelects();
